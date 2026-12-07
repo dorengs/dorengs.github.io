@@ -13,27 +13,31 @@
 <title>연세부동산중개법인 | 압구정동 현대아파트 전문</title>
 <meta name="description" content="압구정동 현대아파트상가에 있는 연세부동산중개법인(주). 압구정 1~6구역 매수·매도·재건축 상담, 실거래 전광판과 세금 계산기를 무료로 제공합니다. 02-542-3400">
 <meta property="og:title" content="연세부동산중개법인 | 압구정동 현대아파트 전문">
-<meta property="og:description" content="압구정 1~6구역 매수·매도·재건축 상담 · 실거래 전광판 · 세금 계산기">
+<meta property="og:description" content="압구정동 현대아파트상가에 있는 연세부동산중개법인(주). 압구정 1~6구역 매수·매도·재건축 상담, 실거래 전광판과 세금 계산기를 무료로 제공합니다. 02-542-3400">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yonseirealty.co.kr/">
 <meta property="og:image" content="https://yonseirealty.co.kr/img/hero-pc.jpg">
 <link rel="canonical" href="https://yonseirealty.co.kr/">
-<link rel="icon" href="/img/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/site.css?v=5">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="연세부동산중개법인 첫 화면"><img src="/img/logo.png" alt="연세부동산중개법인"></a>
+    <a class="logo" href="/" aria-label="연세부동산중개법인 첫 화면"><img src="/img/logo.png" alt="연세부동산중개법인" width="482" height="97"></a>
     <nav aria-label="주요 메뉴">
-      <a href="/apgujeong/">실거래 전광판</a>
-      <a href="#tools">무료 도구</a>
-      <a class="js-out" data-ch="naver_land" href="https://fin.land.naver.com/realtors/1keQZ1IjZL" target="_blank" rel="noopener">매물</a>
-      <a href="/about/">회사 소개</a>
+      <a href="/about/">회사소개</a>
+      <a class="js-out" data-ch="naver_land" href="https://fin.land.naver.com/realtors/1keQZ1IjZL" target="_blank" rel="noopener">아파트 매물</a>
+      <a href="/building/">건물문의</a>
+      <a href="#tools">무료도구</a>
+      <a href="/sitemap/">사이트맵</a>
+      <a href="/contact/">Contact Us</a>
     </nav>
     <a class="call js-call" data-from="header" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
   </div>
@@ -62,7 +66,7 @@
       <div class="cta">
         <a class="btn btn-light js-call" data-from="hero" href="tel:025423400">전화 상담 <span class="num">02-542-3400</span></a>
         <a class="btn btn-ghost js-out" data-ch="naver_land" href="https://fin.land.naver.com/realtors/1keQZ1IjZL" target="_blank" rel="noopener">매물 보기</a>
-        <a class="btn btn-ghost m-only" href="/about/#where">오시는 길</a>
+        <a class="btn btn-ghost m-only" href="/contact/">오시는 길</a>
       </div>
       <p class="office-line m-only"><img src="/img/office-sq.jpg?v=2" alt="" width="64" height="64"><span>현대아파트상가 4동 111호<br>단지 안에 사무실이 있습니다</span></p>
     </div>
@@ -116,6 +120,21 @@
   </div>
 </section>
 
+<section class="shorts" id="shorts" hidden>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>유튜브 쇼츠</h2>
+      <div class="sc-ctl">
+        <button type="button" class="sc-btn" data-dir="-1" aria-label="이전 쇼츠 보기">‹</button>
+        <button type="button" class="sc-btn" data-dir="1" aria-label="다음 쇼츠 보기">›</button>
+        <a class="js-out" data-ch="youtube" href="https://www.youtube.com/@%EC%95%95%EA%B5%AC%EC%A0%95%EB%B6%80%EB%8F%99%EC%82%B0%EB%A6%AC%ED%8F%AC%ED%8A%B8/shorts" target="_blank" rel="noopener">쇼츠 전체 →</a>
+      </div>
+    </div>
+  </div>
+  <!-- 세로 썸네일이 가로로 이어지고, 옆으로 밀거나 화살표를 눌러 넘긴다. -->
+  <div class="short-row" id="short-list"></div>
+</section>
+
 <section class="visit">
   <div class="wrap">
     <div>
@@ -125,7 +144,7 @@
     <div class="cta" style="display:flex">
       <a class="btn btn-light js-call" data-from="visit" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
       <a class="btn btn-ghost js-out" data-ch="map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C29%EA%B8%B8%2071" target="_blank" rel="noopener">네이버 지도</a>
-      <a class="btn btn-ghost" href="/about/">회사 소개</a>
+      <a class="btn btn-ghost" href="/contact/">Contact Us</a>
     </div>
   </div>
 </section>
@@ -211,9 +230,34 @@ document.addEventListener('click', function (e) {
             '<div class="t">' + esc(v.title) + '</div><div class="d">' + day(v.date) + '</div></a>';
         }).join('') + '</div>';
       }
+      var shorts = (f.shorts || []).filter(function (v) { return v.title && /^[\w-]{11}$/.test(v.id); }).slice(0, 12);
+      if (shorts.length) {
+        document.getElementById('short-list').innerHTML = shorts.map(function (v) {
+          return '<a class="short js-out" data-ch="youtube_short" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener">' +
+            '<div class="th"><img src="https://i.ytimg.com/vi/' + v.id + '/oar2.jpg" alt="" loading="lazy" onload="ysThumb(this,\'' + v.id + '\')" onerror="ysThumb(this,\'' + v.id + '\',1)"></div>' +
+            '<div class="t">' + esc(v.title) + '</div></a>';
+        }).join('');
+        document.getElementById('shorts').hidden = false;
+      }
     })
     .catch(function () {});
+
+  // 쇼츠 줄의 화살표 버튼: 한 번에 화면의 80%쯤 옆으로 넘긴다.
+  document.querySelectorAll('.sc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var row = document.getElementById('short-list');
+      row.scrollBy({ left: +b.dataset.dir * Math.max(240, row.clientWidth * 0.8), behavior: 'smooth' });
+    });
+  });
 })();
+// 쇼츠 세로 썸네일: 세로 원본(oar2)이 없으면 첫 장면(frame0), 그것도 없으면 일반 썸네일로 바꿔 끼운다.
+function ysThumb(img, id, failed) {
+  if (!failed && img.naturalWidth > 200) return;
+  var step = +(img.dataset.step || 0), next = ['frame0.jpg', 'hqdefault.jpg'][step];
+  if (!next) { if (failed) img.remove(); return; }
+  img.dataset.step = step + 1;
+  img.src = 'https://i.ytimg.com/vi/' + id + '/' + next;
+}
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 연세부동산중개법인 홈페이지 공통 스타일 — 첫 화면(index.html)과 회사 소개(about/)가 함께 씁니다.
+/* 연세부동산중개법인 홈페이지 공통 스타일 — 모든 화면이 함께 씁니다.
    860px 이하는 휴대폰 화면 배치입니다. */
 :root{
   --brown:#463628;      /* 로고 바탕색 */
@@ -29,8 +29,8 @@ h2{font-family:var(--f-display);font-weight:600;font-size:28px;margin:0;line-hei
 .top{background:var(--brown);position:sticky;top:0;z-index:20}
 .top .wrap{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .top .logo{display:block}
-.top .logo img{height:30px;display:block}
-.top nav{display:flex;gap:28px;font-size:15px}
+.top .logo img{height:30px;width:auto;display:block}
+.top nav{display:flex;gap:24px;font-size:15px;white-space:nowrap}
 .top nav a{color:var(--cream-2);text-decoration:none}
 .top nav a:hover{color:#fff}
 .top nav a[aria-current]{color:var(--gold-l);font-weight:700}
@@ -126,14 +126,16 @@ footer b{color:#E9DDC8;font-weight:600}
 .page-h .eyebrow{color:#8a6d45;margin-bottom:10px}
 .page-h h1{margin:0 0 12px;font-family:var(--f-display);font-weight:600;font-size:44px;letter-spacing:-.02em;line-height:1.25}
 .page-h p{margin:0;font-size:17px;color:#5c4f43}
-.profile{padding:40px 0 56px}
-.profile .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
-.profile .photo{flex:0 1 300px;width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
-.profile .body{flex:999 1 480px;min-width:0}
-.profile h2{margin-bottom:16px}
-.profile .greet{margin:0 0 20px;font-size:18px;line-height:1.85;color:#3a3028;white-space:pre-line}
-.profile .sign{margin:0 0 28px;font-size:16px;font-weight:700}
-.profile .sign span{font-weight:400;color:var(--muted)}
+.team{padding:40px 0 56px}
+.team h2{margin-bottom:20px}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.member{display:flex;gap:24px;align-items:flex-start}
+.member .photo{flex:none;width:clamp(140px,16vw,200px);aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.member .body{flex:1;min-width:0}
+.member .name{margin:6px 0 2px;font-family:var(--f-display);font-weight:600;font-size:24px}
+.member .role{margin:0 0 16px;font-size:15px;color:var(--muted)}
+.member .info li>span:first-child{width:44px}
+.greet{margin:0 0 32px;font-size:18px;line-height:1.85;color:#3a3028;white-space:pre-line;max-width:760px}
 .info{list-style:none;margin:0;padding:0;font-size:15px;border-top:1px solid var(--line)}
 .info li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
 .info li>span:first-child{width:72px;flex:none;color:#8a6d45}
@@ -146,7 +148,30 @@ footer b{color:#E9DDC8;font-weight:600}
 .where .addr{margin:16px 0 14px;font-size:16px}
 .office-photo{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:18px}
 
+/* 유튜브 쇼츠: 세로 썸네일이 가로로 이어지는 줄. 옆으로 밀거나 화살표로 넘긴다. */
+.shorts{padding:56px 0 44px}
+.sc-ctl{display:flex;align-items:center;gap:8px}
+.sc-ctl a{margin-left:8px}
+.sc-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brown);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.sc-btn:hover{border-color:var(--gold)}
+.short-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(24px,calc((100vw - 1160px)/2 + 24px));padding:4px max(24px,calc((100vw - 1160px)/2 + 24px)) 16px;scrollbar-width:thin;scrollbar-color:#cdbfa9 transparent;-webkit-overflow-scrolling:touch}
+.short{flex:0 0 180px;text-decoration:none;color:var(--ink);scroll-snap-align:start}
+.short .th{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--brown-d)}
+.short .th img{width:100%;height:100%;object-fit:cover;display:block}
+.short .t{font-size:14px;font-weight:600;line-height:1.4;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.short:hover .t{text-decoration:underline}
+
+/* 건물문의 · 사이트맵 같은 간단한 페이지 */
+.simple{padding:32px 0 64px}
+.sm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.sm-grid h2{font-size:20px}
+.sm-grid ul{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line)}
+.sm-grid li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.sm-grid a{text-decoration:none}
+.sm-grid a:hover{text-decoration:underline}
+
 @media (max-width:1100px){
+  .top nav{gap:16px;font-size:14px}
   .hero-copy .lead{display:none}
   .deals .wrap{font-size:13.5px;gap:8px 12px}
   .deal .pr{font-size:20px;margin-left:4px}
@@ -161,8 +186,8 @@ footer b{color:#E9DDC8;font-weight:600}
   .top .wrap{min-height:56px;gap:0 16px}
   .top .logo img{height:24px}
   .top .call{font-size:14px;padding:10px 16px}
-  .top nav{order:3;flex:1 0 100%;margin:0 -16px;background:var(--brown-m);gap:0;font-size:14px}
-  .top nav a{flex:1;text-align:center;padding:12px 0}
+  .top nav{order:3;flex:1 0 100%;margin:0 -16px;background:var(--brown-m);display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:14px}
+  .top nav a{text-align:center;padding:10px 0}
 
   .hero-in{max-width:560px}
   .hero-photo{aspect-ratio:1/1}
@@ -225,11 +250,26 @@ footer b{color:#E9DDC8;font-weight:600}
   .page-h{padding:32px 0 0}
   .page-h h1{font-size:30px}
   .page-h p{font-size:15px}
-  .profile{padding:24px 0 36px}
-  .profile .wrap{gap:24px}
-  .profile .photo{width:200px;flex-basis:200px}
-  .profile .greet{font-size:16px}
+  .team{padding:24px 0 36px}
+  .team-grid{grid-template-columns:1fr;gap:28px}
+  .member{gap:16px}
+  .member .photo{width:120px}
+  .member .name{font-size:21px;margin-top:2px}
+  .member .role{margin-bottom:10px}
+  .member .info{font-size:14px}
+  .member .info li{padding:10px 0;gap:10px}
+  .member .info li>span:first-child{width:36px}
+  .greet{font-size:16px;margin-bottom:24px}
   .where{padding:36px 0}
   .where .wrap{gap:32px}
   .where .btn{flex:1 1 auto;font-size:15px;padding:13px 14px}
+
+  .shorts{background:#fff;padding:28px 0 16px}
+  .sc-btn{display:none}
+  .short-row{gap:10px;padding:4px 16px 14px;scroll-padding-left:16px}
+  .short{flex-basis:140px}
+  .short .t{font-size:13.5px}
+  .simple{padding:20px 0 40px}
+  .simple .btn{flex:1 1 auto;font-size:15px;padding:13px 14px}
+  .sm-grid{grid-template-columns:1fr;gap:24px}
 }
