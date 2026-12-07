@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 </head>
 <body>
 
@@ -36,6 +36,7 @@
       <a class="js-out" data-ch="naver_land" href="https://fin.land.naver.com/realtors/1keQZ1IjZL" target="_blank" rel="noopener">아파트 매물</a>
       <a href="/building/" aria-current="page">건물문의</a>
       <a href="/#tools">무료도구</a>
+      <a href="/data/">공개자료</a>
       <a href="/sitemap/">사이트맵</a>
       <a href="/contact/">Contact Us</a>
     </nav>
@@ -47,15 +48,52 @@
   <div class="wrap">
     <p class="eyebrow">건물문의</p>
     <h1>건물 문의</h1>
-    <p>건물에 관한 문의는 전화로 받고 있습니다.</p>
+    <p id="inq-lead">건물에 관한 문의는 전화로 받고 있습니다.</p>
   </div>
 </section>
 
-<!-- JLL과 진행한 내용(포스터·설명)을 받으면 이 자리에 넣습니다. -->
-
 <section class="simple">
   <div class="wrap">
-    <div class="cta" style="display:flex">
+    <!-- 문의 양식: data-key(메일 전달 서비스 Web3Forms의 접속 키)가 비어 있으면 양식을 숨기고 전화 안내만 보여 준다. -->
+    <form class="form" id="inq" data-key="" hidden novalidate>
+      <div class="field">
+        <label for="f-name">이름</label>
+        <input id="f-name" name="이름" type="text" autocomplete="name" required maxlength="40">
+      </div>
+      <div class="field">
+        <label for="f-tel">연락처</label>
+        <input id="f-tel" name="연락처" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required maxlength="30">
+      </div>
+      <div class="field">
+        <label for="f-mail">이메일 <span class="opt">(선택)</span></label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="f-msg">문의 내용</label>
+        <textarea id="f-msg" name="문의내용" required maxlength="3000"></textarea>
+      </div>
+      <div class="consent">
+        <b>개인정보 수집·이용 안내</b>
+        수집 항목: 이름, 연락처, 이메일(선택), 문의 내용<br>
+        이용 목적: 문의 확인과 답변<br>
+        보유 기간: 문의 처리 후 1년<br>
+        동의하지 않으실 수 있으며, 그 경우 문의를 접수할 수 없습니다. 문의 내용은 메일 전달 서비스(Web3Forms)를 거쳐 연세부동산중개법인 담당자 메일로 전달됩니다.
+      </div>
+      <label class="check"><input type="checkbox" id="f-ok" required> <span>위 내용에 동의합니다. (필수)</span></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cta" style="display:flex">
+        <button class="btn btn-dark" type="submit" id="f-send">문의 보내기</button>
+        <a class="btn btn-line js-call" data-from="building" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
+      </div>
+      <p class="form-msg" id="f-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="done" id="inq-done" hidden>
+      <h2>문의가 접수되었습니다</h2>
+      <p>확인 후 남겨 주신 연락처로 연락드리겠습니다. 급하신 경우 02-542-3400으로 전화 주세요.</p>
+    </div>
+
+    <div class="cta" id="inq-phone" style="display:flex">
       <a class="btn btn-dark js-call" data-from="building" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
       <a class="btn btn-line" href="/contact/">연락처·오시는 길</a>
     </div>
@@ -71,6 +109,46 @@
 
 <a class="dock js-call" data-from="dock" href="tel:025423400">전화 상담 <span class="num">02-542-3400</span></a>
 
+<script>
+// 건물 문의 양식: 적은 내용을 메일 전달 서비스(Web3Forms)로 보내면 담당자 메일로 도착한다.
+(function () {
+  var form = document.getElementById('inq'), key = form.dataset.key;
+  if (!key) return;                               // 접속 키가 없으면 전화 안내만 둔다
+  form.hidden = false;
+  document.getElementById('inq-phone').hidden = true;
+  document.getElementById('inq-phone').style.display = 'none';
+  document.getElementById('inq-lead').textContent = '건물에 관한 문의를 남겨 주시면 확인 후 연락드리겠습니다.';
+  var dock = document.querySelector('.dock');      // 휴대폰 아래쪽 전화 띠가 입력 칸을 가리지 않게 이 화면에서는 뺀다
+  if (dock) dock.style.display = 'none';
+  var status = document.getElementById('f-status'), send = document.getElementById('f-send');
+  function say(text, err) { status.textContent = text; status.classList.toggle('err', !!err); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.botcheck.checked) return;            // 사람 눈에 안 보이는 칸에 표시했다면 자동 프로그램이다
+    var need = [['f-name', '이름을 적어 주세요.'], ['f-tel', '연락처를 적어 주세요.'], ['f-msg', '문의 내용을 적어 주세요.']];
+    for (var i = 0; i < need.length; i++) {
+      var el = document.getElementById(need[i][0]);
+      if (!el.value.trim()) { say(need[i][1], true); el.focus(); return; }
+    }
+    var mail = document.getElementById('f-mail');
+    if (mail.value && !mail.checkValidity()) { say('이메일 주소를 확인해 주세요.', true); mail.focus(); return; }
+    if (!document.getElementById('f-ok').checked) { say('개인정보 수집·이용에 동의해 주세요.', true); return; }
+    var body = { access_key: key, subject: '[홈페이지] 건물 문의', from_name: '연세부동산 홈페이지' };
+    new FormData(form).forEach(function (v, k) { if (k !== 'botcheck' && String(v).trim()) body[k] = String(v).trim(); });
+    send.disabled = true; say('보내는 중입니다…');
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.success) throw 0;
+        form.hidden = true;
+        document.getElementById('inq-done').hidden = false;
+        document.getElementById('inq-done').scrollIntoView({ block: 'center' });
+        dataLayer.push({ event: 'inquiry_submit', form: 'building' });
+      })
+      .catch(function () { send.disabled = false; say('보내지 못했습니다. 잠시 뒤 다시 시도하시거나 02-542-3400으로 전화 주세요.', true); });
+  });
+})();
+</script>
 <script>
 // 전화·외부 링크 클릭을 방문자 집계(구글 태그)에 남긴다.
 document.addEventListener('click', function (e) {

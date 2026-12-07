@@ -15,13 +15,36 @@ const OUT = new URL('../site/feed.json', import.meta.url);
 const KEEP = 6;         // 블로그·일반 영상: 첫 화면은 4개씩 보여 주지만 여유 있게 6개
 const KEEP_SHORTS = 12; // 쇼츠 가로 줄
 
+// 공개자료(보도자료 모아보기): 각 기관이 구독용으로 공개한 RSS 주소만 읽는다.
+// 기관 쪽에서 우리 요청을 받아 주지 않으면 그 기관은 목록 없이 바로가기만 보여 준다(막힌 것을 돌아가지 않는다).
+const PRESS_LIVE = 'https://yonseirealty.co.kr/press.json';
+const PRESS_OUT = new URL('../site/press.json', import.meta.url);
+const KEEP_PRESS = 40; // 화면에는 10건씩 보이고, '부동산 관련만' 고를 때를 위해 넉넉히 담는다
+export const PRESS = [
+  { key: 'molit', name: '국토교통부', host: 'molit.go.kr',
+    home: 'https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp',
+    rss: 'https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS' },
+  { key: 'mofe', name: '재정경제부', note: '옛 기획재정부', host: 'mofe.go.kr',
+    home: 'https://www.mofe.go.kr/',
+    rss: 'https://www.mofe.go.kr/com/detailRssTagService.do?bbsId=MOSFBBS_000000000028' },
+  { key: 'seoul', name: '서울특별시', host: 'seoul.go.kr',
+    home: 'https://www.seoul.go.kr/news/news_report.do',
+    rss: 'https://seoulboard.seoul.go.kr/rss/RSSGenerator?bbsNo=158' },
+  { key: 'gangnam', name: '강남구', host: 'gangnam.go.kr',
+    home: 'https://www.gangnam.go.kr/board/B_000031/list.do?mid=ID01_0313',
+    rss: null }, // 구독용 주소가 없어 바로가기만 둔다
+];
+
+// 주소 하나를 읽어 글자로 돌려준다. 옛 한글 방식(EUC-KR)으로 보내는 기관도 있어 글자 방식을 확인한다.
 async function get(url) {
   const r = await fetch(url, {
     headers: { 'user-agent': 'Mozilla/5.0 (compatible; yonseirealty-feed/1.0; +https://yonseirealty.co.kr)' },
     signal: AbortSignal.timeout(20000),
   });
   if (!r.ok) throw new Error(`${url} → ${r.status}`);
-  return r.text();
+  const buf = Buffer.from(await r.arrayBuffer());
+  const hint = (r.headers.get('content-type') || '') + buf.subarray(0, 200).toString('latin1');
+  return new TextDecoder(/euc-kr|ms949|ks_c_5601/i.test(hint) ? 'euc-kr' : 'utf-8').decode(buf);
 }
 
 export function decode(s) {
@@ -74,6 +97,56 @@ export function parseVideos(xml) {
     .map(({ at, ...v }) => v);
 }
 
+// 날짜 글자를 YYYY-MM-DD로. '2026-12-07 08:34:59', '2026.12.07' 같은 한국 시간 표기는 앞부분을 그대로 쓴다.
+export function pressDay(s) {
+  const m = String(s).trim().match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : kstDay(s);
+}
+
+// 기관 보도자료 RSS(2.0): <item><title>, <link>, <pubDate> 또는 <dc:date>, (있으면) 담당부서 <dept>·<author>.
+// 링크가 그 기관 주소(host)가 아니면 버린다.
+export function parsePress(xml, host) {
+  const onHost = (u) => { try { const h = new URL(u); return /^https?:$/.test(h.protocol) && (h.hostname === host || h.hostname.endsWith('.' + host)); } catch { return false; } };
+  return xml.split(/<item[\s>]/i).slice(1).map((chunk) => {
+    const it = chunk.split(/<\/item>/i)[0];
+    const when = decode(tag(it, 'pubDate') || tag(it, 'dc:date') || tag(it, 'regDate') || tag(it, 'date'));
+    return {
+      title: decode(tag(it, 'title')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
+      link: decode(tag(it, 'link')).replace(/\s+/g, ''),
+      date: pressDay(when),
+      dept: decode(tag(it, 'dept') || tag(it, 'author') || tag(it, 'dc:creator')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 40),
+    };
+  }).filter((p) => p.title && onHost(p.link))
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : a.i - b.i)) // 최신 날짜 먼저, 같은 날은 받은 순서
+    .map(({ p }) => p);
+}
+
+// site/press.json: 기관별 최신 보도자료. 받지 못한 기관은 직전 목록을 그대로 두고 ok:false로 표시한다.
+async function press() {
+  let prev = {};
+  try { prev = JSON.parse(await get(PRESS_LIVE)); }
+  catch { try { prev = JSON.parse(await readFile(PRESS_OUT, 'utf8')); } catch { /* 처음에는 직전 내용이 없다 */ } }
+  const before = Object.fromEntries((Array.isArray(prev.sources) ? prev.sources : []).map((s) => [s.key, s]));
+  const sources = [];
+  for (const s of PRESS) {
+    const row = { key: s.key, name: s.name, note: s.note || '', home: s.home, auto: !!s.rss, ok: false, items: before[s.key]?.items || [], gotAt: before[s.key]?.gotAt || null };
+    if (s.rss) {
+      try {
+        const list = parsePress(await get(s.rss), s.host);
+        if (!list.length) throw new Error('목록이 비어 있음');
+        Object.assign(row, { ok: true, items: list.slice(0, KEEP_PRESS), gotAt: new Date().toISOString() });
+      } catch (e) {
+        row.why = String(e.message || e).slice(0, 160) + (e.cause ? ` (${String(e.cause.code || e.cause.message || '').slice(0, 80)})` : '');
+        console.log(`::warning::${s.name} 보도자료를 받지 못했습니다: ${row.why}`);
+      }
+    }
+    sources.push(row);
+  }
+  await writeFile(PRESS_OUT, JSON.stringify({ asOf: new Date().toISOString(), sources }, null, 1) + '\n');
+  console.log('press.json: ' + sources.map((s) => `${s.name} ${s.auto ? (s.ok ? s.items.length + '건' : '실패') : '바로가기'}`).join(', '));
+}
+
 async function main() {
   let prev = {};
   try { prev = JSON.parse(await get(LIVE)); }
@@ -99,6 +172,9 @@ async function main() {
 
   await writeFile(OUT, JSON.stringify(out, null, 1) + '\n');
   console.log(`feed.json: 블로그 ${out.blog.length}건, 일반 영상 ${out.videos.length}건, 쇼츠 ${out.shorts.length}건`);
+
+  try { await press(); }
+  catch (e) { console.log(`::warning::공개자료 목록을 만들지 못했습니다: ${e.message}`); }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
