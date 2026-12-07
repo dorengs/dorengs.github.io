@@ -103,7 +103,7 @@ export function pressDay(s) {
   return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : kstDay(s);
 }
 
-// 기관 보도자료 RSS(2.0): <item><title>, <link>, <pubDate> 또는 <dc:date>, (있으면) 담당부서 <dept>·<author>.
+// 기관 보도자료 RSS(2.0): <item><title>, <link>, <pubDate> 또는 <dc:date>, (있으면) 담당부서 <dept>.
 // 링크가 그 기관 주소(host)가 아니면 버린다.
 export function parsePress(xml, host) {
   const onHost = (u) => { try { const h = new URL(u); return /^https?:$/.test(h.protocol) && (h.hostname === host || h.hostname.endsWith('.' + host)); } catch { return false; } };
@@ -112,9 +112,10 @@ export function parsePress(xml, host) {
     const when = decode(tag(it, 'pubDate') || tag(it, 'dc:date') || tag(it, 'regDate') || tag(it, 'date'));
     return {
       title: decode(tag(it, 'title')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
-      link: decode(tag(it, 'link')).replace(/\s+/g, ''),
+      link: decode(tag(it, 'link')).replace(/\s+/g, '').replace(/^http:\/\/(www\.mofe\.go\.kr)\//, 'https://$1/'), // 재정경제부는 http 주소로 주지만 https로 열린다
       date: pressDay(when),
-      dept: decode(tag(it, 'dept') || tag(it, 'author') || tag(it, 'dc:creator')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 40),
+      // 담당부서 표시는 <dept>가 있는 기관(서울시)만. <author>에는 담당자 개인 이름이 오는 곳이 있어 쓰지 않는다.
+      dept: decode(tag(it, 'dept')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 40),
     };
   }).filter((p) => p.title && onHost(p.link))
     .map((p, i) => ({ p, i }))
