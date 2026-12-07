@@ -44,6 +44,7 @@ h2{font-family:var(--f-display);font-weight:600;font-size:28px;margin:0;line-hei
 .btn-ghost{border:1.5px solid rgba(250,246,238,.6);color:var(--cream);font-weight:600}
 .btn-dark{background:var(--brown);color:var(--cream)}
 .btn-line{border:1.5px solid var(--brown);color:var(--brown)}
+.btn-kakao{background:#FEE500;color:#191600}  /* 카카오톡 채널 1:1 채팅 */
 
 /* 대표 사진(압구정 전경) + 사무실 위치 핀.
    핀 위치는 사진 안에서의 비율(왼쪽에서 %, 위에서 %)입니다. PC 사진과 휴대폰 사진이 달라 값도 따로 둡니다. */
@@ -289,9 +290,11 @@ footer .foot-links a:hover{text-decoration:underline}
   .visit p{font-size:15px}
   .visit .btn{flex:1 1 auto;font-size:15px}
   footer .wrap{padding-bottom:96px}
-  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--gold);color:var(--brown-d);border-radius:14px;padding:13px 18px;text-decoration:none;justify-content:center;align-items:center;gap:10px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .dock{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;transition:transform .25s}
+  .dock a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 14px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .dock-call{flex:1 1 auto;background:var(--gold);color:var(--brown-d)}
+  .dock-kakao{flex:0 0 auto;background:#FEE500;color:#191600}
   .dock .num{font-family:var(--f-num);font-size:22px}
-  .dock{transition:transform .25s}
   .dock.wait{transform:translateY(160%)}
 
   .page-h{padding:32px 0 0}

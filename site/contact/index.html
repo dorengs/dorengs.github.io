@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/site.css?v=11">
 </head>
 <body>
 
@@ -58,9 +58,9 @@
       <h2>연락처</h2>
       <ul class="info wide">
         <li><span>전화</span><span><a class="js-call" data-from="contact_info" href="tel:025423400">02-542-3400</a></span></li>
-        <!-- 이메일·카카오톡: 주소를 받으면 여기에 두 줄을 넣습니다.
+        <li><span>카카오톡</span><span><a class="js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj/chat" target="_blank" rel="noopener">채널 1:1 채팅</a> · <a class="js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj" target="_blank" rel="noopener">채널 보기</a></span></li>
+        <!-- 이메일: 공개할 주소를 받으면 여기에 한 줄을 넣습니다.
         <li><span>이메일</span><span><a href="mailto:…">…</a></span></li>
-        <li><span>카카오톡</span><span><a href="…">…</a></span></li>
         -->
         <!-- 영업시간이 확인되면 여기에 <li><span>영업시간</span><span>…</span></li> 한 줄을 넣습니다. -->
         <li><span>주소</span><span>서울 강남구 압구정로29길 71, 4동 111호 (압구정동 현대아파트상가)</span></li>
@@ -92,13 +92,18 @@
       <a class="js-out" data-ch="youtube" href="https://www.youtube.com/@%EC%95%95%EA%B5%AC%EC%A0%95%EB%B6%80%EB%8F%99%EC%82%B0%EB%A6%AC%ED%8F%AC%ED%8A%B8" target="_blank" rel="noopener">유튜브</a>
       <a class="js-out" data-ch="instagram" href="https://www.instagram.com/yonsei_realestate/" target="_blank" rel="noopener">인스타그램</a>
       <a class="js-out" data-ch="threads" href="https://www.threads.com/@yonsei_realestate" target="_blank" rel="noopener">스레드</a>
+      <a class="js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj" target="_blank" rel="noopener">카카오톡 채널</a>
     </p>
     <b>연세부동산중개법인(주)</b> · 대표 김종도 · <span class="nw">중개사무소 등록번호 11680-2020-00070</span><br>
     서울 강남구 압구정로29길 71, 4동 111호(압구정동, 현대아파트상가) · <span class="nw">전화 02-542-3400</span>
   </div>
 </footer>
 
-<a class="dock js-call" data-from="dock" href="tel:025423400">전화 상담 <span class="num">02-542-3400</span></a>
+<!-- 휴대폰 화면 아래에 떠 있는 띠: 전화와 카카오톡 채널 1:1 채팅 -->
+<div class="dock">
+  <a class="dock-call js-call" data-from="dock" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
+  <a class="dock-kakao js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj/chat" target="_blank" rel="noopener">카톡 상담</a>
+</div>
 
 <script>
 // 전화·외부 링크 클릭을 방문자 집계(구글 태그)에 남긴다.
