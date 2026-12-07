@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
 </head>
 <body>
 
@@ -56,24 +56,36 @@
   </div>
 </section>
 
-<!-- 목록은 press.json(하루 여러 번 자동 갱신)을 읽어 채운다. 기관 이름과 '전체 보기'는 목록을 못 받아도 보인다. -->
+<!-- 네 기관 글 가운데 제목에 부동산 관련 낱말이 든 최근 글 4건을 카드로 먼저 보여 준다. -->
+<section class="press-hot" id="press-hot" hidden>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>부동산 관련 최신</h2>
+      <span class="hot-note">네 기관 보도자료 가운데 부동산 관련 제목</span>
+    </div>
+    <div class="hot-grid" id="hot-grid"></div>
+  </div>
+</section>
+
+<!-- 목록은 press.json(하루 여러 번 자동 갱신)을 읽어 채운다. 기관 이름과 '전체 보기'는 목록을 못 받아도 보인다.
+     기관 이름 앞 둥근 표시는 공식 로고가 아니라 구분용으로 만든 글자 표시다(정부·지자체 상징은 승인 없이 쓰지 않는다). -->
 <section class="press">
   <div class="wrap">
     <div class="press-grid">
       <div class="press-card" data-key="molit">
-        <div class="sec-h"><h2>국토교통부</h2><a class="js-out" data-ch="press_molit" href="https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp" target="_blank" rel="noopener">전체 보기 →</a></div>
+        <div class="sec-h"><h2><span class="badge b-molit" aria-hidden="true">국</span>국토교통부</h2><a class="js-out" data-ch="press_molit" href="https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp" target="_blank" rel="noopener">전체 보기 →</a></div>
         <ul class="press-list"><li class="none">목록을 불러오는 중입니다.</li></ul>
       </div>
       <div class="press-card" data-key="mofe">
-        <div class="sec-h"><h2>재정경제부 <small>옛 기획재정부</small></h2><a class="js-out" data-ch="press_mofe" href="https://www.mofe.go.kr/" target="_blank" rel="noopener">전체 보기 →</a></div>
+        <div class="sec-h"><h2><span class="badge b-mofe" aria-hidden="true">재</span>재정경제부 <small>옛 기획재정부</small></h2><a class="js-out" data-ch="press_mofe" href="https://www.mofe.go.kr/" target="_blank" rel="noopener">전체 보기 →</a></div>
         <ul class="press-list"><li class="none">목록을 불러오는 중입니다.</li></ul>
       </div>
       <div class="press-card" data-key="seoul">
-        <div class="sec-h"><h2>서울특별시</h2><a class="js-out" data-ch="press_seoul" href="https://www.seoul.go.kr/news/news_report.do" target="_blank" rel="noopener">전체 보기 →</a></div>
+        <div class="sec-h"><h2><span class="badge b-seoul" aria-hidden="true">서</span>서울특별시</h2><a class="js-out" data-ch="press_seoul" href="https://www.seoul.go.kr/news/news_report.do" target="_blank" rel="noopener">전체 보기 →</a></div>
         <ul class="press-list"><li class="none">목록을 불러오는 중입니다.</li></ul>
       </div>
       <div class="press-card" data-key="gangnam">
-        <div class="sec-h"><h2>강남구</h2><a class="js-out" data-ch="press_gangnam" href="https://www.gangnam.go.kr/board/B_000031/list.do?mid=ID01_0313" target="_blank" rel="noopener">전체 보기 →</a></div>
+        <div class="sec-h"><h2><span class="badge b-gangnam" aria-hidden="true">강</span>강남구</h2><a class="js-out" data-ch="press_gangnam" href="https://www.gangnam.go.kr/board/B_000031/list.do?mid=ID01_0313" target="_blank" rel="noopener">전체 보기 →</a></div>
         <ul class="press-list"><li class="none">강남구 보도자료는 강남구청 누리집에서 보실 수 있습니다. 위의 ‘전체 보기’를 눌러 주세요.</li></ul>
       </div>
     </div>
@@ -108,6 +120,25 @@
   var RE = /부동산|주택|아파트|재건축|재개발|정비사업|정비구역|정비계획|분양|청약|임대|전세|월세|토지|공시가격|공시지가|용적률|도시계획|도시건축|건축위원회|지구단위|신속통합|모아타운|역세권|압구정|양도세|양도소득|취득세|종합부동산|보유세|재산세|세제|대출|금리/;
   var SHOW = 10, data = null, filter = 'all', open = {};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 시간 오늘
+  var LABEL = { molit: ['국', '국토교통부'], mofe: ['재', '재정경제부'], seoul: ['서', '서울특별시'], gangnam: ['강', '강남구'] };
+  function md(day) { return day ? day.slice(5).replace('-', '.') : ''; }
+  // 맨 위 카드 줄: 네 기관 글을 한데 모아 부동산 관련 제목만, 최신 4건
+  function hot() {
+    var all = [];
+    (data.sources || []).forEach(function (s) {
+      (s.items || []).forEach(function (p) { if (LABEL[s.key] && p.title && /^https?:\/\//.test(p.link) && RE.test(p.title)) all.push({ k: s.key, p: p }); });
+    });
+    all.sort(function (a, b) { return a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : 0; });
+    var box = document.getElementById('press-hot');
+    if (!all.length) { box.hidden = true; return; }
+    document.getElementById('hot-grid').innerHTML = all.slice(0, 4).map(function (x) {
+      return '<a class="hot js-out" data-ch="press_' + x.k + '" href="' + esc(x.p.link) + '" target="_blank" rel="noopener">' +
+        '<span class="src"><span class="badge b-' + x.k + '" aria-hidden="true">' + LABEL[x.k][0] + '</span>' + LABEL[x.k][1] + '</span>' +
+        '<span class="t">' + esc(x.p.title) + '</span><span class="d">' + (x.p.date === TODAY ? '<span class="new">NEW</span>' : '') + esc(md(x.p.date)) + '</span></a>';
+    }).join('');
+    box.hidden = false;
+  }
   function draw() {
     if (!data) return;
     (data.sources || []).forEach(function (s) {
@@ -129,9 +160,9 @@
       }
       var n = open[s.key] ? items.length : SHOW;
       ul.innerHTML = items.slice(0, n).map(function (p) {
-        var meta = [p.date ? p.date.slice(5).replace('-', '.') : '', p.dept || ''].filter(Boolean).join(' · ');
         return '<li><a class="js-out" data-ch="press_' + esc(s.key) + '" href="' + esc(p.link) + '" target="_blank" rel="noopener">' +
-          '<span class="t">' + esc(p.title) + '</span>' + (meta ? '<span class="d">' + esc(meta) + '</span>' : '') + '</a></li>';
+          '<span class="dt">' + esc(md(p.date)) + '</span><span class="tx"><span class="t">' + (p.date === TODAY ? '<span class="new">NEW</span>' : '') + esc(p.title) + '</span>' +
+          (p.dept ? '<span class="d">' + esc(p.dept) + '</span>' : '') + '</span></a></li>';
       }).join('');
       if (items.length > SHOW) {
         var b = document.createElement('button');
@@ -152,7 +183,7 @@
   fetch('/press.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (j) {
-      data = j; draw();
+      data = j; draw(); hot();
       var d = new Date(j.asOf);
       if (!isNaN(d)) document.getElementById('press-note').textContent += ' · 마지막 확인 ' +
         d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });

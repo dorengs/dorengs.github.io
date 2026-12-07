@@ -183,16 +183,35 @@ footer .foot-links a:hover{text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chip{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid #cdbfa9;background:#fff;color:var(--brown);cursor:pointer}
 .chip.on{background:var(--brown);border-color:var(--brown);color:var(--cream)}
-.press{padding:36px 0 64px}
-.press-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px;align-items:start}
-.press-card h2{font-size:22px}
-.press-card h2 small{font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.press-hot{padding:32px 0 0}
+.press-hot .sec-h{align-items:baseline}
+.hot-note{font-size:13px;color:var(--muted)}
+.hot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hot{display:flex;flex-direction:column;gap:10px;min-height:168px;background:var(--brown);color:var(--cream-2);border-radius:16px;padding:18px;text-decoration:none;transition:transform .15s}
+.hot:hover{transform:translateY(-2px)}
+.hot .src{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold-l)}
+.hot .t{font-size:16px;font-weight:600;line-height:1.5;color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.hot .d{margin-top:auto;font-family:var(--f-num);font-size:16px;color:#d5c8b9;display:flex;align-items:center;gap:8px}
+/* 기관 구분용 둥근 글자 표시(공식 로고 아님) */
+.badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;color:#fff;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1}
+.hot .badge{width:26px;height:26px;font-size:13px}
+.b-molit{background:#3d5a80}.b-mofe{background:#3f7d5c}.b-seoul{background:#b5532f}.b-gangnam{background:#6a4c93}
+.new{display:inline-block;background:#c8302b;color:#fff;font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.03em;border-radius:4px;padding:0 6px;margin-right:7px;vertical-align:2px}
+.press{padding:28px 0 64px}
+.press-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.press-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px 14px}
+.press-card .sec-h{align-items:center;margin-bottom:12px}
+.press-card h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:21px}
+.press-card h2 small{font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--muted)}
 .press-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .press-list li{border-bottom:1px solid var(--line)}
-.press-list a{display:block;padding:12px 0;text-decoration:none;color:var(--ink)}
+.press-list li:last-child{border-bottom:0}
+.press-list a{display:flex;gap:14px;padding:12px 0;text-decoration:none;color:var(--ink)}
+.press-list .dt{flex:none;min-width:46px;white-space:nowrap;font-family:var(--f-num);font-size:18px;font-weight:500;color:#8a6d45;line-height:1.35}
+.press-list .tx{min-width:0}
 .press-list .t{display:block;font-size:15.5px;font-weight:600;line-height:1.5}
 .press-list a:hover .t{text-decoration:underline}
-.press-list .d{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.press-list .d{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .press-list .none{padding:18px 0;color:var(--muted);font-size:15px}
 .press-more{margin-top:10px;font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--brown);cursor:pointer;padding:8px 0;text-decoration:underline}
 .press-note{margin:36px 0 0;font-size:13px;color:var(--muted)}
@@ -329,8 +348,17 @@ footer .foot-links a:hover{text-decoration:underline}
   .simple{padding:20px 0 40px}
   .simple .btn{flex:1 1 auto;font-size:15px;padding:13px 14px}
   .sm-grid{grid-template-columns:1fr;gap:24px}
-  .press{padding:24px 0 40px}
-  .press-grid{grid-template-columns:1fr;gap:32px}
-  .press-card h2{font-size:20px}
+  .press-hot{padding:20px 0 0}
+  .hot-note{display:none}
+  .hot-grid{display:flex;overflow-x:auto;gap:10px;margin:0 -16px;padding:0 16px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .hot{flex:0 0 232px;min-height:150px;scroll-snap-align:start;padding:16px}
+  .hot .t{font-size:15px}
+  .press{padding:20px 0 40px}
+  .press-grid{grid-template-columns:1fr;gap:14px}
+  .press-card{padding:18px 16px 8px;border-radius:14px}
+  .press-card h2{font-size:19px}
+  .badge{width:32px;height:32px;font-size:15px}
+  .press-list a{gap:10px}
+  .press-list .dt{min-width:42px;font-size:17px}
   .press-list .t{font-size:15px}
 }
