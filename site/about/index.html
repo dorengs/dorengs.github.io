@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 </head>
 <body>
 
@@ -77,7 +77,10 @@
         <img class="photo" src="/img/staff-jeong.jpg" alt="정은하 실장" width="600" height="800">
         <div class="body">
           <p class="name">정은하</p>
-          <p class="role">실장</p>
+          <p class="role">실장 · 공인중개사</p>
+          <ul class="info">
+            <li><span>학력</span><span>이화여자대학교 학사</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -95,12 +98,35 @@
         <li><span>주소</span><span>서울 강남구 압구정로29길 71, 4동 111호 (압구정동 현대아파트상가)</span></li>
         <li><span>전화</span><span><a class="js-call" data-from="about_info" href="tel:025423400">02-542-3400</a></span></li>
       </ul>
-      <div class="cta" style="display:flex;margin-top:20px">
-        <a class="btn btn-dark" href="/contact/">연락처·오시는 길</a>
+    </div>
+    <div class="col">
+      <img class="office-photo" src="/img/office.jpg?v=3" alt="연세부동산중개법인 사무실 외관" width="1200" height="1003" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 연락처·오시는 길: 따로 눌러 들어가지 않아도 회사소개 아래에서 바로 보이게 한다(Contact Us 화면과 같은 내용). -->
+<section class="where alt" id="where">
+  <div class="wrap">
+    <div class="col">
+      <h2>오시는 길</h2>
+      <iframe class="map" title="연세부동산중개법인 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=37.5326796,127.0289074&z=17&hl=ko&output=embed"></iframe>
+      <p class="addr">서울 강남구 압구정로29길 71, 4동 111호 (압구정동 현대아파트상가)</p>
+      <div class="cta" style="display:flex">
+        <a class="btn btn-line js-out" data-ch="map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C29%EA%B8%B8%2071" target="_blank" rel="noopener">네이버 지도에서 보기</a>
       </div>
     </div>
     <div class="col">
-      <img class="office-photo" src="/img/office.jpg?v=2" alt="연세부동산중개법인 사무실 외관" width="1200" height="1019" loading="lazy">
+      <h2>연락처</h2>
+      <ul class="info wide">
+        <li><span>전화</span><span><a class="js-call" data-from="about_contact" href="tel:025423400">02-542-3400</a></span></li>
+        <!-- 이메일·카카오톡: 주소를 받으면 여기에 두 줄을 넣습니다(Contact Us 화면에도 같이). -->
+        <li><span>블로그</span><span><a class="js-out" data-ch="blog" href="https://blog.naver.com/doreng" target="_blank" rel="noopener">blog.naver.com/doreng</a></span></li>
+        <li><span>유튜브</span><span><a class="js-out" data-ch="youtube" href="https://www.youtube.com/@%EC%95%95%EA%B5%AC%EC%A0%95%EB%B6%80%EB%8F%99%EC%82%B0%EB%A6%AC%ED%8F%AC%ED%8A%B8" target="_blank" rel="noopener">압구정부동산리포트</a></span></li>
+      </ul>
+      <div class="cta" style="display:flex;margin-top:20px">
+        <a class="btn btn-dark js-call" data-from="about" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
+      </div>
     </div>
   </div>
 </section>

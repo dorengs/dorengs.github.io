@@ -141,6 +141,7 @@ footer b{color:#E9DDC8;font-weight:600}
 .info li>span:first-child{width:72px;flex:none;color:#8a6d45}
 .info.wide li>span:first-child{width:120px}
 .where{background:#fff;padding:56px 0}
+.where.alt{background:var(--cream)}
 .where .wrap{display:flex;flex-wrap:wrap;gap:48px}
 .where .col{flex:1 1 420px;min-width:0}
 .where h2{margin-bottom:16px}
