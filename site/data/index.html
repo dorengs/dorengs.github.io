@@ -112,7 +112,14 @@
     if (!data) return;
     (data.sources || []).forEach(function (s) {
       var card = document.querySelector('.press-card[data-key="' + s.key + '"]');
-      if (!card || !s.auto) return;            // 자동으로 받지 않는 기관은 안내 문구를 그대로 둔다
+      if (!card) return;
+      if (!(s.items || []).length && !s.auto) return;   // 목록이 없는 기관은 안내 문구를 그대로 둔다
+      // 서버가 바로 받지 못해 대신 받아 둔 목록은 언제 것인지 기관 이름 옆에 적는다.
+      var h2 = card.querySelector('h2'), when = h2.querySelector('.asof'), d = new Date(s.gotAt);
+      if (s.via === 'relay' && !isNaN(d)) {
+        if (!when) { when = document.createElement('small'); when.className = 'asof'; h2.appendChild(when); }
+        when.textContent = d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }) + ' 기준';
+      } else if (when) when.remove();
       var ul = card.querySelector('.press-list'), old = card.querySelector('.press-more');
       if (old) old.remove();
       var items = (s.items || []).filter(function (p) { return p.title && /^https?:\/\//.test(p.link) && (filter === 'all' || RE.test(p.title)); });

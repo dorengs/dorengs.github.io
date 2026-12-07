@@ -1,0 +1,33 @@
+{
+ "about": "홈페이지 서버(해외)에서는 열리지 않는 기관의 보도자료 목록. 국내 컴퓨터에서 기관 누리집을 열어 본 목록을 여기에 적어 두면, 게시할 때 scripts/feed.mjs가 press.json에 합친다.",
+ "molit": {
+  "gotAt": "2026-12-07T09:30:00.000Z",
+  "items": [
+   {"title": "[설명] 매입임대주택은 다양한 취약계층 전반에 공급되고 있습니다.", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092710", "date": "2026-12-07", "dept": ""},
+   {"title": "‘세계의 시선이 대한민국으로, 여행의 발길이 지역으로’, 2028년 방한객 3천만 명 시대 연다", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092709", "date": "2026-12-07", "dept": ""},
+   {"title": "국토부, 도심항공교통 상용화 준비 본격화... 서비스 예정 노선에서 실증한다", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092707", "date": "2026-12-07", "dept": ""},
+   {"title": "도시재생 신규사업 선정부터 내년도 공모까지 지역의 변화 이어간다", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092706", "date": "2026-12-07", "dept": ""},
+   {"title": "국민 눈높이에서 철도 안전의 답을 찾다 … 제9회 철도안전 혁신대회 성료", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092705", "date": "2026-12-07", "dept": ""},
+   {"title": "[설명] ‘제5차 국가철도망 구축계획(’26~‘35)(안)’에는 주요 병목구간 개선, 5극3특 국토균형발전을 위해 필요한 사업을 반영했습니다.", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092704", "date": "2026-12-05", "dept": ""},
+   {"title": "국민 아이디어로 더 안전한 건설현장 만든다", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092702", "date": "2026-12-04", "dept": ""},
+   {"title": "8일 광역교통 기본·시행계획 공청회 개최", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092701", "date": "2026-12-04", "dept": ""},
+   {"title": "[설명] 2차 공공기관 지방 이전을 통해 혁신도시의 자생적 성장 기반을 강화하겠습니다", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092703", "date": "2026-12-04", "dept": ""},
+   {"title": "[카드뉴스] 코레일+, 이렇게 달라집니다", "link": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092695", "date": "2026-12-03", "dept": ""}
+  ]
+ },
+ "gangnam": {
+  "gotAt": "2026-12-07T09:30:00.000Z",
+  "items": [
+   {"title": "강남구, 공공빅데이터 세무 행정…198억 원 세입 확충", "link": "https://www.gangnam.go.kr/board/B_000031/1075671/view.do?mid=ID01_0313", "date": "2026-12-07", "dept": "지방소득세과"},
+   {"title": "“성탄 옷 입은 힐링 명소”…강남힐링센터 신사서 여는 미리크리스마스 축제", "link": "https://www.gangnam.go.kr/board/B_000031/1075669/view.do?mid=ID01_0313", "date": "2026-12-07", "dept": "정책홍보실"},
+   {"title": "“강남구청 가고 싶어” 말 한마디에 AI가 길 안내… 강남구, 코엑스서 교통정보 키오스크 실증", "link": "https://www.gangnam.go.kr/board/B_000031/1075670/view.do?mid=ID01_0313", "date": "2026-12-04", "dept": "디지털도시과"},
+   {"title": "‘자원봉사 1위’ 강남구, 16만 자원봉사자 나눔과 동행에 감사", "link": "https://www.gangnam.go.kr/board/B_000031/1075668/view.do?mid=ID01_0313", "date": "2026-12-04", "dept": "주민자치과"},
+   {"title": "세곡동, 어르신들의 손끝에서 피어난 나눔…희망온돌 기부트리 완성하다!", "link": "https://www.gangnam.go.kr/board/B_000031/1075667/view.do?mid=ID01_0313", "date": "2026-12-04", "dept": "세곡동"},
+   {"title": "“겨울철 별자리 뭘까요?” 강남미래교육센터, 온 가족 별자리 체험 운영", "link": "https://www.gangnam.go.kr/board/B_000031/1075666/view.do?mid=ID01_0313", "date": "2026-12-04", "dept": "교육지원과"},
+   {"title": "강남구 스타트업 4개사 ‘CES 2027’ 출격… 최고혁신상 등 혁신상 3개 수상", "link": "https://www.gangnam.go.kr/board/B_000031/1075665/view.do?mid=ID01_0313", "date": "2026-12-03", "dept": "일자리정책과"},
+   {"title": "수서동, 주민 숙원사업 풀었다… 어두웠던 광평교 하부에서 환한 ‘우리동네 작은 정원’으로", "link": "https://www.gangnam.go.kr/board/B_000031/1075664/view.do?mid=ID01_0313", "date": "2026-12-03", "dept": "수서동"},
+   {"title": "‘출생아 3년 연속 증가’ 강남구, 생애초기 건강관리 사업 장관 표창… 영유아 1,213가구 방문했다", "link": "https://www.gangnam.go.kr/board/B_000031/1075663/view.do?mid=ID01_0313", "date": "2026-12-03", "dept": "건강관리과"},
+   {"title": "강남구, 대치동 학원가 공영주차장 야간 이용률 최대 56% 증가", "link": "https://www.gangnam.go.kr/board/B_000031/1075662/view.do?mid=ID01_0313", "date": "2026-12-03", "dept": "교통행정과"}
+  ]
+ }
+}

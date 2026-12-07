@@ -21,6 +21,7 @@ https://yonseirealty.co.kr
 | `site/sitemap.xml`, `site/robots.txt` | 검색엔진에 알려 주는 화면 목록 |
 | `site/feed.json` | 블로그 새 글·유튜브 영상·쇼츠 목록. 게시할 때마다 자동으로 새로 만들어집니다(직접 고치지 않습니다). |
 | `site/press.json` | 기관별 보도자료 목록. 역시 게시할 때마다 자동으로 새로 만들어집니다. |
+| `site/press-relay.json` | 서버에서 열리지 않는 기관(국토교통부·강남구)의 목록을 대신 적어 두는 파일 |
 | `scripts/feed.mjs` | 네이버 블로그·유튜브 채널·기관 보도자료의 새 글 목록(RSS)을 받아 `feed.json`과 `press.json`을 만듭니다. |
 | `.github/workflows/site.yml` | 파일을 고쳐 올릴 때, 그리고 하루 여섯 번(한국 시간 7:17, 10:17, 13:17, 16:17, 19:17, 22:17) 자동으로 게시합니다. |
 
@@ -33,10 +34,12 @@ https://yonseirealty.co.kr
 
 ## 공개자료(보도자료)
 
-- 각 기관이 구독용으로 공개한 RSS 주소만 읽습니다. 주소와 기관 목록은 `scripts/feed.mjs`의 `PRESS`에 있습니다.
-- 기관 쪽에서 요청을 받아 주지 않으면 그 기관은 목록 대신 "전체 보기" 바로가기만 보입니다. 막힌 것을 돌아가는 방법은 쓰지 않습니다.
-- 강남구는 구독용 주소가 없어 바로가기만 둡니다.
-- `press.json`의 기관별 `ok`(이번에 받았는지), `why`(못 받은 까닭)로 상태를 확인할 수 있습니다.
+- 재정경제부·서울시는 각 기관이 구독용으로 공개한 RSS를 게시할 때마다 바로 읽습니다. 주소와 기관 목록은 `scripts/feed.mjs`의 `PRESS`에 있습니다.
+- 국토교통부는 RSS가 있지만 홈페이지 서버(해외)에서는 열리지 않고, 강남구는 RSS가 없습니다. 이 두 곳은 서버에서 억지로 열지 않고, **국내 컴퓨터에서 기관 누리집을 평소처럼 열어 본 목록**을 `site/press-relay.json`에 적어 두면 게시할 때 합쳐집니다. 이 파일을 새로 고친 날짜가 화면의 기관 이름 옆에 "○월 ○일 기준"으로 보입니다.
+  - 국토교통부: https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS (RSS)
+  - 강남구: https://www.gangnam.go.kr/board/B_000031/list.do?mid=ID01_0313 (목록 화면의 제목·담당부서·작성일·글 주소)
+  - 항목 모양: `{"title": 제목, "link": 원문 주소, "date": "YYYY-MM-DD", "dept": 담당부서}` · 기관마다 `gotAt`(받은 시각)과 `items`
+- `press.json`의 기관별 `via`(rss: 바로 읽음, relay: 대신 받아 둔 목록), `ok`, `why`(바로 못 읽은 까닭)로 상태를 확인할 수 있습니다.
 
 ## 자주 고치는 곳
 
