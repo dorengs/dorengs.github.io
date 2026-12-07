@@ -1,0 +1,47 @@
+name: 홈페이지 게시
+
+on:
+  # 파일을 고쳐 올리면 바로 게시합니다.
+  push:
+    branches: [main]
+  # 블로그 새 글·유튜브 새 영상을 반영하려고 하루 여섯 번 다시 게시합니다.
+  # 한국 시간 7:17, 10:17, 13:17, 16:17, 19:17, 22:17. 깃허브 시각은 UTC라서 9시간을 뺀 값입니다.
+  schedule:
+    - cron: '17 22,1,4,7,10,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 받지 못한 쪽은 지금 홈페이지에 올라가 있는 목록을 그대로 씁니다(게시는 멈추지 않습니다).
+      - name: 블로그 새 글·유튜브 새 영상 받기
+        run: node scripts/feed.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
