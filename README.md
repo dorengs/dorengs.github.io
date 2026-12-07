@@ -30,6 +30,7 @@ https://yonseirealty.co.kr
 - 블로그·유튜브·보도자료 목록을 받지 못한 날에는 직전 목록이 그대로 남고, 게시는 멈추지 않습니다.
 - 쇼츠 썸네일은 유튜브의 세로 그림(`oar2.jpg`)을 쓰고, 없으면 첫 장면 → 일반 썸네일 순으로 바꿔 끼웁니다.
 - 방문자 집계는 구글 애널리틱스(측정 ID G-G98E5CS6TD, 태그 GTM-WCZ3PTJ5)로 합니다. 전화 버튼 클릭은 `call_click`, 바깥 링크 클릭은 `outbound_click`, 문의 양식 접수는 `inquiry_submit` 이벤트로 `gtag('event', …)`를 써서 보냅니다.
+- ChatGPT 광고 전환은 OpenAI 픽셀(ID 4GU3hbuCPd6cqoAPqzMwnd)로 셉니다. 모든 화면 head에 설정 코드가 있고, 전화 버튼 클릭은 맞춤 이벤트 `phone_call_click`(광고 관리자 이름 "홈페이지 전화 클릭"), 문의 접수는 `lead_created`("홈페이지 문의 접수")로 `oaiq('measure', …)`를 보냅니다.
 - 저장소 **Settings → Pages**의 게시 방식은 "GitHub Actions"입니다.
 
 ## 공개자료(보도자료)

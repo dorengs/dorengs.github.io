@@ -8,6 +8,8 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- ChatGPT 광고 전환 측정(OpenAI 픽셀) — 전화 클릭·문의 접수가 광고에서 왔는지 셉니다 -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"4GU3hbuCPd6cqoAPqzMwnd",debug:true});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사이트맵 | 연세부동산중개법인</title>
@@ -115,7 +117,7 @@
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a');
   if (!a) return;
-  if (a.classList.contains('js-call')) gtag('event', 'call_click', { call_from: a.dataset.from || '' });
+  if (a.classList.contains('js-call')) { gtag('event', 'call_click', { call_from: a.dataset.from || '' }); oaiq('measure', 'custom', { type: 'custom' }, { custom_event_name: 'phone_call_click' }); }
   else if (a.classList.contains('js-out')) gtag('event', 'outbound_click', { channel: a.dataset.ch || '' });
 });
 </script>
