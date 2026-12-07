@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=15">
+<link rel="stylesheet" href="/site.css?v=16">
 </head>
 <body>
 
@@ -68,17 +68,18 @@
 </section>
 
 <!-- 목록은 press.json(하루 여러 번 자동 갱신)을 읽어 채운다. 기관 이름과 '전체 보기'는 목록을 못 받아도 보인다.
-     기관 이름 앞 둥근 표시는 공식 로고가 아니라 구분용으로 만든 글자 표시다.
-     국토교통부만 부처 누리집(MI·배너)에서 내려받게 해 둔 공식 배너(210×50)를 그대로 쓴다. -->
+     서울특별시·강남구 이름 앞 둥근 표시는 공식 로고가 아니라 구분용으로 만든 글자 표시다(공식 표지 파일을 받으면 바꾼다).
+     국토교통부: 부처 누리집(MI·배너)에서 내려받게 해 둔 공식 배너(210×50) 파일 그대로. 화면에서 바깥 회색 테두리와 여백만 가려 보여 준다.
+     재정경제부: 부처 누리집에 실린 공식 표지 파일(/images/2026/logo.svg, 167×48) 그대로. 직접 그리거나 고친 것이 아니다. -->
 <section class="press">
   <div class="wrap">
     <div class="press-grid">
       <div class="press-card" data-key="molit">
-        <div class="sec-h"><h2><img class="org-mark" src="/img/press/molit-banner.gif" alt="국토교통부" width="210" height="50"></h2><a class="js-out" data-ch="press_molit" href="https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp" target="_blank" rel="noopener">전체 보기 →</a></div>
+        <div class="sec-h"><h2><span class="org-crop"><img src="/img/press/molit-banner.gif" alt="국토교통부" width="210" height="50"></span></h2><a class="js-out" data-ch="press_molit" href="https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp" target="_blank" rel="noopener">전체 보기 →</a></div>
         <ul class="press-list"><li class="none">목록을 불러오는 중입니다.</li></ul>
       </div>
       <div class="press-card" data-key="mofe">
-        <div class="sec-h"><h2><span class="badge b-mofe" aria-hidden="true">재</span>재정경제부 <small>옛 기획재정부</small></h2><a class="js-out" data-ch="press_mofe" href="https://www.mofe.go.kr/" target="_blank" rel="noopener">전체 보기 →</a></div>
+        <div class="sec-h"><h2><img class="org-mark" src="/img/press/mofe-logo.svg" alt="재정경제부" width="167" height="48"> <small>옛 기획재정부</small></h2><a class="js-out" data-ch="press_mofe" href="https://www.mofe.go.kr/" target="_blank" rel="noopener">전체 보기 →</a></div>
         <ul class="press-list"><li class="none">목록을 불러오는 중입니다.</li></ul>
       </div>
       <div class="press-card" data-key="seoul">
