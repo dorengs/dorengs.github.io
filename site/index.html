@@ -255,7 +255,7 @@ document.addEventListener('click', function (e) {
       if (shorts.length) {
         document.getElementById('short-list').innerHTML = shorts.map(function (v) {
           return '<a class="short js-out" data-ch="youtube_short" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener">' +
-            '<div class="th"><img src="https://i.ytimg.com/vi/' + v.id + '/oar2.jpg" alt="" loading="lazy" onload="ysThumb(this,\'' + v.id + '\')" onerror="ysThumb(this,\'' + v.id + '\',1)"></div>' +
+            '<div class="th"><img src="https://i.ytimg.com/vi/' + v.id + '/sardefault.jpg" alt="" loading="lazy" onload="ysThumb(this,\'' + v.id + '\')" onerror="ysThumb(this,\'' + v.id + '\',1)"></div>' +
             '<div class="t">' + esc(v.title) + '</div></a>';
         }).join('');
         document.getElementById('shorts').hidden = false;
@@ -271,10 +271,11 @@ document.addEventListener('click', function (e) {
     });
   });
 })();
-// 쇼츠 세로 썸네일: 세로 원본(oar2)이 없으면 첫 장면(frame0), 그것도 없으면 일반 썸네일로 바꿔 끼운다.
+// 쇼츠 세로 썸네일: 유튜브 쇼츠 탭이 쓰는 것과 같은 파일(sardefault = 올린 사람이 정한 쇼츠 썸네일)을 먼저 쓴다.
+// 썸네일을 따로 정하지 않은 영상은 그 파일이 없으므로 자동 장면(oar2) → frame0 → 일반 썸네일 순으로 바꿔 끼운다.
 function ysThumb(img, id, failed) {
   if (!failed && img.naturalWidth > 200) return;
-  var step = +(img.dataset.step || 0), next = ['frame0.jpg', 'hqdefault.jpg'][step];
+  var step = +(img.dataset.step || 0), next = ['oar2.jpg', 'frame0.jpg', 'hqdefault.jpg'][step];
   if (!next) { if (failed) img.remove(); return; }
   img.dataset.step = step + 1;
   img.src = 'https://i.ytimg.com/vi/' + id + '/' + next;
