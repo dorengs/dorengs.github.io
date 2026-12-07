@@ -138,11 +138,7 @@ footer .foot-links a:hover{text-decoration:underline}
 .member .name{margin:6px 0 2px;font-family:var(--f-display);font-weight:600;font-size:24px}
 .member .role{margin:0 0 16px;font-size:15px;color:var(--muted)}
 .member .info li>span:first-child{width:44px}
-.m-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.m-contact .btn{padding:10px 16px;font-size:15px;font-family:inherit;cursor:pointer;background-clip:padding-box}
-.m-contact .btn .num{font-size:19px}
-.m-contact button.btn-line{background:none}
-.m-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.linkish{font:inherit;background:none;border:0;padding:0;color:var(--brown);text-decoration:underline;cursor:pointer}
 .greet{margin:0 0 32px;font-size:18px;line-height:1.85;color:#3a3028;white-space:pre-line;max-width:760px}
 .info{list-style:none;margin:0;padding:0;font-size:15px;border-top:1px solid var(--line)}
 .info li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
@@ -311,8 +307,6 @@ footer .foot-links a:hover{text-decoration:underline}
   .member .info{font-size:14px}
   .member .info li{padding:10px 0;gap:10px}
   .member .info li>span:first-child{width:36px}
-  .m-contact{margin-top:12px}
-  .m-contact .btn{flex:1 1 100%;padding:11px 12px}
   .greet{font-size:16px;margin-bottom:24px}
   .where{padding:36px 0}
   .where .wrap{gap:32px}
