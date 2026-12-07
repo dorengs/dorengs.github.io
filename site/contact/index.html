@@ -105,8 +105,8 @@
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a');
   if (!a) return;
-  if (a.classList.contains('js-call')) dataLayer.push({ event: 'call_click', call_from: a.dataset.from || '' });
-  else if (a.classList.contains('js-out')) dataLayer.push({ event: 'outbound_click', channel: a.dataset.ch || '' });
+  if (a.classList.contains('js-call')) gtag('event', 'call_click', { call_from: a.dataset.from || '' });
+  else if (a.classList.contains('js-out')) gtag('event', 'outbound_click', { channel: a.dataset.ch || '' });
 });
 </script>
 </body>

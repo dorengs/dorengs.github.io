@@ -28,7 +28,7 @@ https://yonseirealty.co.kr
 - 최근 거래는 전광판 자료(`/apgujeong/data.js`)를 그대로 읽습니다. 전광판·계산기는 `dorengs/apgujeong` 저장소에 있고 이 도메인 아래 `/apgujeong/` 주소로 열립니다.
 - 블로그·유튜브·보도자료 목록을 받지 못한 날에는 직전 목록이 그대로 남고, 게시는 멈추지 않습니다.
 - 쇼츠 썸네일은 유튜브의 세로 그림(`oar2.jpg`)을 쓰고, 없으면 첫 장면 → 일반 썸네일 순으로 바꿔 끼웁니다.
-- 전화 버튼 클릭은 구글 태그에 `call_click`, 바깥 링크 클릭은 `outbound_click`, 문의 양식 접수는 `inquiry_submit` 이벤트로 남습니다.
+- 방문자 집계는 구글 애널리틱스(측정 ID G-G98E5CS6TD, 태그 GTM-WCZ3PTJ5)로 합니다. 전화 버튼 클릭은 `call_click`, 바깥 링크 클릭은 `outbound_click`, 문의 양식 접수는 `inquiry_submit` 이벤트로 `gtag('event', …)`를 써서 보냅니다.
 - 저장소 **Settings → Pages**의 게시 방식은 "GitHub Actions"입니다.
 
 ## 공개자료(보도자료)

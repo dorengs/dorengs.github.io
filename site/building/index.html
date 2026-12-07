@@ -149,7 +149,7 @@
         form.hidden = true;
         document.getElementById('inq-done').hidden = false;
         document.getElementById('inq-done').scrollIntoView({ block: 'center' });
-        dataLayer.push({ event: 'inquiry_submit', form: 'building' });
+        gtag('event', 'inquiry_submit', { form: 'building' });
       })
       .catch(function () { send.disabled = false; say('보내지 못했습니다. 잠시 뒤 다시 시도하시거나 02-542-3400으로 전화 주세요.', true); });
   });
@@ -160,8 +160,8 @@
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a');
   if (!a) return;
-  if (a.classList.contains('js-call')) dataLayer.push({ event: 'call_click', call_from: a.dataset.from || '' });
-  else if (a.classList.contains('js-out')) dataLayer.push({ event: 'outbound_click', channel: a.dataset.ch || '' });
+  if (a.classList.contains('js-call')) gtag('event', 'call_click', { call_from: a.dataset.from || '' });
+  else if (a.classList.contains('js-out')) gtag('event', 'outbound_click', { channel: a.dataset.ch || '' });
 });
 </script>
 </body>
