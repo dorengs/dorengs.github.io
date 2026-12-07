@@ -119,6 +119,9 @@ h2{font-family:var(--f-display);font-weight:600;font-size:28px;margin:0;line-hei
 footer{background:var(--brown-d);color:#a8967d;font-size:12.5px;line-height:1.8}
 footer .wrap{padding-top:26px;padding-bottom:26px}
 footer b{color:#E9DDC8;font-weight:600}
+footer .foot-links{margin:0 0 10px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer .foot-links a{color:#E9DDC8;text-decoration:none;font-weight:600}
+footer .foot-links a:hover{text-decoration:underline}
 .dock{display:none}
 
 /* 회사 소개 페이지 */
