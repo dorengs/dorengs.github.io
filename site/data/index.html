@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=16">
+<link rel="stylesheet" href="/site.css?v=17">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
 
 <!-- 목록은 press.json(하루 여러 번 자동 갱신)을 읽어 채운다. 기관 이름과 '전체 보기'는 목록을 못 받아도 보인다.
      서울특별시·강남구: 대표가 보내 준 표지 이미지를 그대로 쓴다(둘레의 빈 흰 여백만 잘라 냄). 직접 그리거나 고친 것이 아니다.
-     위쪽 '부동산 관련 최신' 카드의 둥근 글자 표시는 공식 로고가 아니라 구분용으로 만든 것이다.
+     위쪽 '부동산 관련 최신' 카드에도 같은 표지 파일을 흰 바탕 칸에 넣어 보여 준다.
      국토교통부: 부처 누리집(MI·배너)에서 내려받게 해 둔 공식 배너(210×50) 파일 그대로. 화면에서 바깥 회색 테두리와 여백만 가려 보여 준다.
      재정경제부: 부처 누리집에 실린 공식 표지 파일(/images/2026/logo.svg, 167×48) 그대로. 직접 그리거나 고친 것이 아니다. -->
 <section class="press">
@@ -126,6 +126,13 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 시간 오늘
   var LABEL = { molit: ['국', '국토교통부'], mofe: ['재', '재정경제부'], seoul: ['서', '서울특별시'], gangnam: ['강', '강남구'] };
+  // 기관 표지(아래 기관별 카드와 같은 파일). 어두운 카드 위에서는 흰 바탕 칸 안에 넣어 보여 준다.
+  var MARK = {
+    molit: '<span class="org-crop"><img src="/img/press/molit-banner.gif" alt="국토교통부" width="210" height="50"></span>',
+    mofe: '<img class="org-mark" src="/img/press/mofe-logo.svg" alt="재정경제부" width="167" height="48">',
+    seoul: '<img class="org-mark" src="/img/press/seoul-mark.png" alt="서울특별시" width="332" height="88">',
+    gangnam: '<img class="org-mark" src="/img/press/gangnam-mark.png" alt="강남구" width="234" height="89">'
+  };
   function md(day) { return day ? day.slice(5).replace('-', '.') : ''; }
   // 맨 위 카드 줄: 네 기관 글을 한데 모아 부동산 관련 제목만, 최신 4건
   function hot() {
@@ -138,7 +145,7 @@
     if (!all.length) { box.hidden = true; return; }
     document.getElementById('hot-grid').innerHTML = all.slice(0, 4).map(function (x) {
       return '<a class="hot js-out" data-ch="press_' + x.k + '" href="' + esc(x.p.link) + '" target="_blank" rel="noopener">' +
-        '<span class="src"><span class="badge b-' + x.k + '" aria-hidden="true">' + LABEL[x.k][0] + '</span>' + LABEL[x.k][1] + '</span>' +
+        '<span class="src"><span class="mark-chip">' + MARK[x.k] + '</span></span>' +
         '<span class="t">' + esc(x.p.title) + '</span><span class="d">' + (x.p.date === TODAY ? '<span class="new">NEW</span>' : '') + esc(md(x.p.date)) + '</span></a>';
     }).join('');
     box.hidden = false;

@@ -212,8 +212,11 @@ footer .foot-links a:hover{text-decoration:underline}
 .press-card h2 small{font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--muted)}
 .press-card h2{min-height:44px}
 .org-mark{display:block;height:38px;width:auto;flex:none}
-.org-crop{display:block;flex:none;width:139px;height:42px;overflow:hidden}
-.org-crop img{display:block;width:210px;height:50px;max-width:none;margin:-4px 0 0 -37px}
+.org-crop{--s:1;display:block;flex:none;width:calc(139px*var(--s));height:calc(42px*var(--s));overflow:hidden}
+.org-crop img{display:block;width:calc(210px*var(--s));height:calc(50px*var(--s));max-width:none;margin:calc(-4px*var(--s)) 0 0 calc(-37px*var(--s))}
+.mark-chip{display:inline-flex;align-items:center;background:#fff;border-radius:9px;padding:5px 10px}
+.hot .org-mark{height:26px}
+.hot .org-crop{--s:.62}
 .press-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .press-list li{border-bottom:1px solid var(--line)}
 .press-list li:last-child{border-bottom:0}
