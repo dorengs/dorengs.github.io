@@ -106,7 +106,7 @@
       if (old) old.remove();
       var items = (s.items || []).filter(function (p) { return p.title && /^https?:\/\//.test(p.link) && (filter === 'all' || RE.test(p.title)); });
       if (!items.length) {
-        ul.innerHTML = '<li class="none">' + ((s.items || []).length ? '최근 보도자료 가운데 부동산 관련 제목이 없습니다.' : '지금은 목록을 불러오지 못했습니다. ‘전체 보기’에서 확인해 주세요.') + '</li>';
+        ul.innerHTML = '<li class="none">' + ((s.items || []).length ? '최근 보도자료 가운데 부동산 관련 제목이 없습니다.' : esc(s.name) + ' 보도자료는 해당 기관 누리집에서 보실 수 있습니다. 위의 ‘전체 보기’를 눌러 주세요.') + '</li>';
         return;
       }
       var n = open[s.key] ? items.length : SHOW;
@@ -141,7 +141,7 @@
     })
     .catch(function () {
       document.querySelectorAll('.press-card:not([data-key="gangnam"]) .press-list').forEach(function (ul) {
-        ul.innerHTML = '<li class="none">지금은 목록을 불러오지 못했습니다. ‘전체 보기’에서 확인해 주세요.</li>';
+        ul.innerHTML = '<li class="none">보도자료는 해당 기관 누리집에서 보실 수 있습니다. 위의 ‘전체 보기’를 눌러 주세요.</li>';
       });
     });
 })();
