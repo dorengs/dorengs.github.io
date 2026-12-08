@@ -42,6 +42,12 @@ https://yonseirealty.co.kr
   - 항목 모양: `{"title": 제목, "link": 원문 주소, "date": "YYYY-MM-DD", "dept": 담당부서}` · 기관마다 `gotAt`(받은 시각)과 `items`
 - `press.json`의 기관별 `via`(rss: 바로 읽음, relay: 대신 받아 둔 목록), `ok`, `why`(바로 못 읽은 까닭)로 상태를 확인할 수 있습니다.
 
+## 휴대폰 홈 화면에 앱처럼 놓기
+
+`site/manifest.webmanifest`가 앱 이름(연세부동산), 아이콘(`site/img/icon-*.png`), 바탕색을 정한다.
+휴대폰 브라우저 메뉴의 "홈 화면에 추가"(또는 "앱 설치")를 누르면 아이콘이 생기고, 주소창 없이 열린다.
+그렇게 들어온 방문은 주소 뒤에 `utm_source=homescreen`이 붙어 방문 집계에서 구분된다.
+
 ## 자주 고치는 곳
 
 - **핀 위치**: `site/site.css`의 `.pin{left:…;top:…}`. 사진 안에서 왼쪽·위쪽에서의 비율(%)이며, PC용과 휴대폰용(아래쪽 `@media` 구간) 값이 따로 있습니다.
