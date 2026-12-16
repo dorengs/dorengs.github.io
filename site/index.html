@@ -64,11 +64,44 @@
           <div><b>연세부동산중개법인</b><span>현대아파트상가 4동 111호</span></div>
         </div>
       </div>
+      <!-- 사실 분·파실 분 작은 창: 사진 오른쪽 아래에 떠 있다.
+           사실 분은 예산을 넣으면 매수 계산기가 이 화면 위 창으로 열리고, 파실 분은 단지·평형을 고르면 전광판 자료로 최고가·최근 거래를 바로 보여 준다. -->
+      <div class="hero-calc" id="hc">
+        <button type="button" class="hc-x" aria-label="작은 창 닫기">×</button>
+        <div class="hc-tabs" role="tablist" aria-label="상담 방향">
+          <button type="button" role="tab" id="tab-buy" aria-controls="hc-buy" aria-selected="true" data-tab="buy">사실 분</button>
+          <button type="button" role="tab" id="tab-sell" aria-controls="hc-sell" aria-selected="false" data-tab="sell">파실 분</button>
+        </div>
+        <form class="hc-p" id="hc-buy" role="tabpanel" aria-labelledby="tab-buy" action="/apgujeong/maesu/" method="get">
+          <p class="hc-t">내 예산으로 압구정 어디까지?</p>
+          <div class="hc-row">
+            <label class="hc-in"><input name="b" id="hc-b" inputmode="decimal" autocomplete="off" value="40" maxlength="5" aria-label="가진 돈(억 원)"><span>억</span></label>
+            <button type="submit" class="hc-go">찾아보기</button>
+          </div>
+          <p class="hc-s">대출·세금까지 따진 살 수 있는 평형</p>
+        </form>
+        <div class="hc-p" id="hc-sell" role="tabpanel" aria-labelledby="tab-sell" hidden>
+          <p class="hc-t">우리 집 지금 얼마?</p>
+          <div class="hc-row">
+            <select id="hc-cx" aria-label="단지"></select>
+            <select id="hc-py" aria-label="평형"></select>
+          </div>
+          <dl class="hc-q">
+            <div><dt>최고가</dt><dd id="hc-hi">불러오는 중</dd></div>
+            <div><dt>최근 거래</dt><dd id="hc-last"></dd></div>
+          </dl>
+          <a class="hc-go hc-cta js-call" data-from="sell_card" href="tel:025423400">매도 상담 받기</a>
+        </div>
+      </div>
     </div>
     <div class="hero-copy">
       <p class="eyebrow">압구정동 현대아파트 전문</p>
       <h1>압구정 아파트 문의는 단연코<br>연세부동산중개법인(주)입니다.</h1>
       <p class="lead">단지 안 현대아파트상가에서 1~6구역 매수·매도와 재건축 상담을 합니다.</p>
+      <div class="intent">
+        <button type="button" class="it" data-tab="buy"><small>매수 상담</small>압구정 사고 싶어요</button>
+        <button type="button" class="it" data-tab="sell"><small>매도 상담</small>우리 집 팔고 싶어요</button>
+      </div>
       <div class="cta">
         <a class="btn btn-light js-call" data-from="hero" href="tel:025423400">전화 상담 <span class="num">02-542-3400</span></a>
         <a class="btn btn-kakao js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj/chat" target="_blank" rel="noopener">카톡 상담</a>
@@ -122,7 +155,7 @@
     <h2>무료 도구</h2>
     <div class="tool-grid">
       <a class="tool main" href="/apgujeong/"><b>실거래 전광판</b><span>평형별 최고가·최근 거래</span></a>
-      <a class="tool" href="/apgujeong/maesu/"><b>매수 계산기</b><span>내 예산으로 살 수 있는 평형</span></a>
+      <a class="tool js-calc" href="/apgujeong/maesu/"><b>매수 계산기</b><span>내 예산으로 살 수 있는 평형</span></a>
       <a class="tool" href="/apgujeong/view/"><b>한강 조망 체험</b><span>재건축 후 동·호별 뷰</span></a>
       <a class="tool" href="/apgujeong/boyuse/"><b>보유세 계산기</b><span>재산세·종부세</span></a>
       <a class="tool" href="/apgujeong/yangdose/"><b>양도세 계산기</b><span>팔 때 내는 세금</span></a>
@@ -177,10 +210,93 @@
   </div>
 </footer>
 
-<!-- 휴대폰 화면 아래에 떠 있는 띠: 전화와 카카오톡 채널 1:1 채팅 -->
+<!-- 매수 계산기 창 -->
+<dialog class="calc-pop" id="calc-pop" aria-label="압구정 매수 계산기">
+  <div class="cp-head">
+    <b>압구정 매수 계산기</b>
+    <a class="cp-new" href="/apgujeong/maesu/" target="_blank" rel="noopener">크게 보기 ↗</a>
+    <button type="button" class="cp-x" aria-label="계산기 창 닫기">×</button>
+  </div>
+  <iframe title="압구정 매수 계산기" src="about:blank"></iframe>
+</dialog>
+<script>
+// 사실 분·파실 분 작은 창과 매수 계산기 창. 창(dialog)을 못 여는 브라우저에서는 계산기 화면으로 그대로 이동한다.
+(function () {
+  var box = document.getElementById('hc'), buy = document.getElementById('hc-buy'), pop = document.getElementById('calc-pop');
+  if (!box || !buy || !pop) return;
+  var frame = pop.querySelector('iframe'), canPop = typeof pop.showModal === 'function';
+  function ev(n, p) { try { gtag('event', n, p); } catch (e) {} }
+  try { if (sessionStorage.getItem('hcOff')) box.hidden = true; } catch (e) {}
+  // 칸 바꾸기
+  function tab(t) {
+    box.querySelectorAll('[role=tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+    document.getElementById('hc-buy').hidden = t !== 'buy';
+    document.getElementById('hc-sell').hidden = t !== 'sell';
+  }
+  box.querySelectorAll('[role=tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab); ev('intent_tab', { intent: b.dataset.tab }); }); });
+  // 첫 화면 '사고 싶어요 / 팔고 싶어요' 버튼: 작은 창의 해당 칸을 열어 보여 준다
+  document.querySelectorAll('.intent .it').forEach(function (b) {
+    b.addEventListener('click', function () {
+      box.hidden = false; tab(b.dataset.tab); ev('intent_click', { intent: b.dataset.tab });
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var f = b.dataset.tab === 'buy' ? document.getElementById('hc-b') : document.getElementById('hc-cx');
+      setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 400);
+    });
+  });
+  // 사실 분: 매수 계산기 창
+  function open(b, from) {
+    var url = '/apgujeong/maesu/?embed=1' + (b ? '&b=' + encodeURIComponent(b) : '');
+    ev('calc_open', { calc_from: from });
+    if (!canPop) { location.href = '/apgujeong/maesu/' + (b ? '?b=' + encodeURIComponent(b) : ''); return; }
+    if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+    pop.showModal(); document.documentElement.classList.add('pop-open');
+  }
+  buy.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = String(buy.b.value || '').replace(/[^0-9.]/g, '');
+    open(/^\d{1,4}(\.\d{1,2})?$/.test(b) ? b : '', 'hero');
+  });
+  box.querySelector('.hc-x').addEventListener('click', function () { box.hidden = true; try { sessionStorage.setItem('hcOff', '1'); } catch (e) {} });
+  document.querySelectorAll('.js-calc').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (!canPop) return; e.preventDefault(); open('', 'tools'); });
+  });
+  pop.querySelector('.cp-x').addEventListener('click', function () { pop.close(); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });   // 바깥 어두운 곳을 누르면 닫힘
+  pop.addEventListener('close', function () { document.documentElement.classList.remove('pop-open'); });
+
+  // 파실 분: 전광판 자료(/apgujeong/data.js)로 단지·평형별 최고가와 최근 거래
+  var cx = document.getElementById('hc-cx'), py = document.getElementById('hc-py');
+  function eok(man) { var e = Math.floor(man / 10000), r = man % 10000; return e + '억' + (r ? ' ' + r.toLocaleString() : ''); }
+  function ymd(d) { return d.slice(2, 4) + '.' + (+d.slice(4, 6)) + '.' + (+d.slice(6, 8)); }
+  function deal(t) { if (!t) return '거래 없음'; var f = t.split(','); return '<b>' + eok(+f[0]) + '</b> <span>' + ymd(f[1]) + (f[2] ? ' · ' + f[2] + '층' : '') + '</span>'; }
+  function sell() {
+    var A = window.APG; if (!A || !A.cfg || !A.lines) return false;
+    var byName = {}, order = [], line = {};
+    A.lines.forEach(function (l) { var f = l.split('|'); line[f[0]] = f; });
+    A.cfg.forEach(function (c, i) { var f = c.split('|'); if (!byName[f[1]]) { byName[f[1]] = []; order.push(f[1]); } byName[f[1]].push({ i: i, py: f[3] }); });
+    cx.innerHTML = order.map(function (n) { return '<option>' + n + '</option>'; }).join('');
+    cx.value = byName['신현대'] ? '신현대' : order[0];
+    function fillPy() { py.innerHTML = byName[cx.value].map(function (o) { return '<option value="' + o.i + '">' + o.py + '</option>'; }).join(''); show(); }
+    function show() {
+      var f = line[py.value] || [];
+      document.getElementById('hc-hi').innerHTML = deal(f[5]);
+      document.getElementById('hc-last').innerHTML = deal((f[6] || '').split(';')[0]);
+    }
+    cx.addEventListener('change', function () { fillPy(); ev('sell_lookup', { complex: cx.value }); });
+    py.addEventListener('change', show);
+    fillPy(); return true;
+  }
+  // 자료(data.js)는 아래 '최근 거래' 스크립트가 불러온다. 들어올 때까지 잠깐씩 기다린다(최대 15초).
+  var tries = 0;
+  (function wait() { if (sell()) return; if (++tries < 60) setTimeout(wait, 250); else document.getElementById('hc-hi').textContent = '전광판에서 확인'; })();
+})();
+</script>
+
+<!-- 휴대폰 화면 아래에 떠 있는 띠: 매수 상담·매도 상담 전화와 카카오톡 채널 1:1 채팅 -->
 <div class="dock">
-  <a class="dock-call js-call" data-from="dock" href="tel:025423400">전화 <span class="num">02-542-3400</span></a>
-  <a class="dock-kakao js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj/chat" target="_blank" rel="noopener">카톡 상담</a>
+  <a class="dock-buy js-call" data-from="dock_buy" href="tel:025423400">매수 상담</a>
+  <a class="dock-sell js-call" data-from="dock_sell" href="tel:025423400">매도 상담</a>
+  <a class="dock-kakao js-out" data-ch="kakao" href="https://pf.kakao.com/_xkqxesxj/chat" target="_blank" rel="noopener">카톡</a>
 </div>
 
 <script>
