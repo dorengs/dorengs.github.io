@@ -26,10 +26,9 @@ export const PRESS = [
   { key: 'molit', name: '국토교통부', host: 'molit.go.kr',
     home: 'https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp',
     rss: 'https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS',
-    // 국토교통부 누리집은 해외 서버(GitHub)의 접속을 받지 않는다. 그때는 정부 정책브리핑(korea.kr)이 부처별로 다시 싣는 보도자료를 읽는다.
-    // only: 전체 보도자료 RSS에서 이 부처 글만 고를 때 쓰는 글자.
-    alt: [{ url: 'https://www.korea.kr/rss/dept_molit.xml', host: 'korea.kr' },
-          { url: 'https://www.korea.kr/rss/pressrelease.xml', host: 'korea.kr', only: '국토교통부' }] },
+    // 국토교통부 누리집은 해외 서버(GitHub)의 접속을 받지 않는다. 그때는 정부 정책브리핑(korea.kr) 보도자료 목록에서 국토교통부 글만 골라 읽는다.
+    // (정책브리핑은 2025년에 RSS를 모두 없앴다. 목록 화면은 한 쪽에 20건, 전 부처 글이 섞여 있어 앞쪽 몇 쪽을 읽고 부처 이름으로 고른다.)
+    alt: [{ url: 'https://www.korea.kr/briefing/pressReleaseList.do', host: 'korea.kr', list: true, only: '국토교통부', pages: 8 }] },
   { key: 'mofe', name: '재정경제부', note: '옛 기획재정부', host: 'mofe.go.kr',
     home: 'https://www.mofe.go.kr/',
     rss: 'https://www.mofe.go.kr/com/detailRssTagService.do?bbsId=MOSFBBS_000000000028' },
@@ -131,6 +130,46 @@ export function parsePress(xml, host, only) {
     .map(({ p }) => p);
 }
 
+// 정책브리핑(korea.kr) 보도자료 목록 화면 한 쪽에서 글을 뽑는다. 글마다 <li> 안에 pressReleaseView.do?newsId= 링크(제목),
+// 날짜(YYYY.MM.DD), 부처 이름(span.source)이 있다. only가 있으면 부처 이름이 그 글자인 글만 남긴다.
+export function parseBriefingList(html, only) {
+  const text = (h) => decode(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const DAY = /(\d{4})[.-](\d{2})[.-](\d{2})/;
+  return html.split(/<li[\s>]/i).slice(1).map((chunk) => chunk.split(/<\/li>/i)[0])
+    .filter((li) => /pressReleaseView\.do\?newsId=\d+/.test(li))
+    .map((li) => {
+      const id = li.match(/pressReleaseView\.do\?newsId=(\d+)/)[1];
+      // 부처 이름: span.source 칸(날짜와 부처) 이후의 글자. 그 칸이 없으면 날짜 뒤의 글자. 제목에 다른 부처 이름이 나와도 헷갈리지 않게 제목은 빼고 본다.
+      const at = li.search(/class=["'][^"']*\bsource\b/i);
+      const strong = li.match(/<strong[^>]*>([\s\S]*?)<\/strong>/i);
+      const a = li.match(/<a[^>]+pressReleaseView[^>]*>([\s\S]*?)<\/a>/i);
+      const all = text(li), d = all.match(DAY);
+      const who = at >= 0 ? text(li.slice(at).replace(/^[^>]*>/, '')) : d ? all.slice(d.index) : '';
+      let title = strong ? text(strong[1]) : a ? text(a[1]) : '';
+      if (!strong) title = (d ? title.slice(0, title.search(DAY) >= 0 ? title.search(DAY) : undefined) : title).trim();
+      return { title: title.slice(0, 200), link: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=' + id,
+               date: d ? `${d[1]}-${d[2]}-${d[3]}` : '', dept: '', who };
+    })
+    .filter((p) => p.title && (!only || p.who.includes(only)))
+    .map(({ who, ...p }) => p);
+}
+
+async function briefingList(a) {
+  const out = [];
+  for (let page = 1; page <= (a.pages || 5) && out.length < 12; page++) {
+    const html = await get(a.url + '?pageIndex=' + page);
+    const all = parseBriefingList(html, '');
+    if (!all.length) { // 화면 모양이 바뀌었을 때 고칠 수 있도록 한 번 남겨 둔다
+      const i = html.indexOf('pressReleaseView');
+      console.log(`::warning::정책브리핑 목록 ${page}쪽에서 글을 찾지 못했습니다. 주변 글자: ${JSON.stringify(html.slice(Math.max(0, i - 600), i + 900)).slice(0, 1500)}`);
+      break;
+    }
+    out.push(...parseBriefingList(html, a.only));
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return out;
+}
+
 // 대신 받아 둔 목록(site/press-relay.json)이나 직전 목록에서 온 항목을 다듬는다: 제목·그 기관 주소의 링크가 있는 것만, 글자 길이 제한.
 export function cleanPress(items, host) {
   const hosts = [].concat(host);
@@ -173,7 +212,7 @@ async function press() {
     }
     for (const a of (row.ok ? [] : s.alt || [])) {
       try {
-        const list = parsePress(await get(a.url), a.host, a.only);
+        const list = a.list ? await briefingList(a) : parsePress(await get(a.url), a.host, a.only);
         if (!list.length) throw new Error('목록이 비어 있음');
         // 기관 RSS로 받은 직전 목록과 합쳐 둔다(같은 글이 두 주소로 겹칠 수 있어 제목으로도 한 번 거른다).
         const seen = new Set(list.map((p) => p.title));
