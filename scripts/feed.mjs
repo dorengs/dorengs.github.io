@@ -25,7 +25,11 @@ const KEEP_PRESS = 40; // 화면에는 10건씩 보이고, '부동산 관련만'
 export const PRESS = [
   { key: 'molit', name: '국토교통부', host: 'molit.go.kr',
     home: 'https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp',
-    rss: 'https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS' },
+    rss: 'https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS',
+    // 국토교통부 누리집은 해외 서버(GitHub)의 접속을 받지 않는다. 그때는 정부 정책브리핑(korea.kr)이 부처별로 다시 싣는 보도자료를 읽는다.
+    // only: 전체 보도자료 RSS에서 이 부처 글만 고를 때 쓰는 글자.
+    alt: [{ url: 'https://www.korea.kr/rss/dept_molit.xml', host: 'korea.kr' },
+          { url: 'https://www.korea.kr/rss/pressrelease.xml', host: 'korea.kr', only: '국토교통부' }] },
   { key: 'mofe', name: '재정경제부', note: '옛 기획재정부', host: 'mofe.go.kr',
     home: 'https://www.mofe.go.kr/',
     rss: 'https://www.mofe.go.kr/com/detailRssTagService.do?bbsId=MOSFBBS_000000000028' },
@@ -107,10 +111,12 @@ export function pressDay(s) {
 
 // 기관 보도자료 RSS(2.0): <item><title>, <link>, <pubDate> 또는 <dc:date>, (있으면) 담당부서 <dept>.
 // 링크가 그 기관 주소(host)가 아니면 버린다.
-export function parsePress(xml, host) {
-  const onHost = (u) => { try { const h = new URL(u); return /^https?:$/.test(h.protocol) && (h.hostname === host || h.hostname.endsWith('.' + host)); } catch { return false; } };
-  return xml.split(/<item[\s>]/i).slice(1).map((chunk) => {
-    const it = chunk.split(/<\/item>/i)[0];
+export function parsePress(xml, host, only) {
+  const hosts = [].concat(host);
+  const onHost = (u) => { try { const h = new URL(u); return /^https?:$/.test(h.protocol) && hosts.some((x) => h.hostname === x || h.hostname.endsWith('.' + x)); } catch { return false; } };
+  return xml.split(/<item[\s>]/i).slice(1).map((chunk) => chunk.split(/<\/item>/i)[0])
+    .filter((it) => !only || decode(it).includes(only)) // 전체 목록에서 그 부처 글만
+    .map((it) => {
     const when = decode(tag(it, 'pubDate') || tag(it, 'dc:date') || tag(it, 'regDate') || tag(it, 'date'));
     return {
       title: decode(tag(it, 'title')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
@@ -127,7 +133,8 @@ export function parsePress(xml, host) {
 
 // 대신 받아 둔 목록(site/press-relay.json)이나 직전 목록에서 온 항목을 다듬는다: 제목·그 기관 주소의 링크가 있는 것만, 글자 길이 제한.
 export function cleanPress(items, host) {
-  const onHost = (u) => { try { const h = new URL(u); return /^https?:$/.test(h.protocol) && (h.hostname === host || h.hostname.endsWith('.' + host)); } catch { return false; } };
+  const hosts = [].concat(host);
+  const onHost = (u) => { try { const h = new URL(u); return /^https?:$/.test(h.protocol) && hosts.some((x) => h.hostname === x || h.hostname.endsWith('.' + x)); } catch { return false; } };
   return (Array.isArray(items) ? items : []).filter((p) => p && typeof p.title === 'string' && p.title.trim() && typeof p.link === 'string' && onHost(p.link))
     .map((p) => ({ title: p.title.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 200), link: p.link, date: pressDay(p.date || ''), dept: String(p.dept || '').replace(/<[^>]+>/g, '').trim().slice(0, 40) }));
 }
@@ -152,7 +159,8 @@ async function press() {
   const before = Object.fromEntries((Array.isArray(prev.sources) ? prev.sources : []).map((s) => [s.key, s]));
   const sources = [];
   for (const s of PRESS) {
-    const row = { key: s.key, name: s.name, note: s.note || '', home: s.home, auto: !!s.rss, ok: false, via: '', items: cleanPress(before[s.key]?.items, s.host), gotAt: before[s.key]?.gotAt || null };
+    const hosts = [s.host, ...(s.alt || []).map((a) => a.host)];
+    const row = { key: s.key, name: s.name, note: s.note || '', home: s.home, auto: !!s.rss, ok: false, via: '', items: cleanPress(before[s.key]?.items, hosts), gotAt: before[s.key]?.gotAt || null };
     if (s.rss) {
       try {
         const list = parsePress(await get(s.rss), s.host);
@@ -163,9 +171,23 @@ async function press() {
         console.log(`::warning::${s.name} 보도자료를 바로 받지 못했습니다: ${row.why}`);
       }
     }
+    for (const a of (row.ok ? [] : s.alt || [])) {
+      try {
+        const list = parsePress(await get(a.url), a.host, a.only);
+        if (!list.length) throw new Error('목록이 비어 있음');
+        // 기관 RSS로 받은 직전 목록과 합쳐 둔다(같은 글이 두 주소로 겹칠 수 있어 제목으로도 한 번 거른다).
+        const seen = new Set(list.map((p) => p.title));
+        const old = row.items.filter((p) => !seen.has(p.title));
+        Object.assign(row, { ok: true, via: a.host, items: mergePress(list, old).slice(0, KEEP_PRESS), gotAt: new Date().toISOString() });
+        console.log(`${s.name} 보도자료를 ${a.url} 에서 받았습니다: ${list.length}건`);
+        break;
+      } catch (e) {
+        console.log(`::warning::${s.name} 보도자료를 ${a.url} 에서도 받지 못했습니다: ${String(e.message || e).slice(0, 120)}${e.cause ? ` (${String(e.cause.code || e.cause.message || '').slice(0, 60)})` : ''}`);
+      }
+    }
     const r = relay[s.key];
     if (!row.ok && r && Date.parse(r.gotAt)) {
-      const list = cleanPress(r.items, s.host);
+      const list = cleanPress(r.items, hosts);
       if (list.length) {
         // 대신 받아 둔 목록이 직전 것보다 새로우면 그 날짜로, 항목은 직전 목록과 합쳐 넉넉히 남긴다.
         if (!row.gotAt || Date.parse(r.gotAt) >= Date.parse(row.gotAt)) row.gotAt = new Date(r.gotAt).toISOString();
