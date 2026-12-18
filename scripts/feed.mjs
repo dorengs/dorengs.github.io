@@ -58,7 +58,9 @@ export function decode(s) {
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    // 정책브리핑 등은 가운뎃점·따옴표를 이름으로 쓴 글자(&middot; 등)로 보낸다. &amp;middot;처럼 한 번 더 싸여 오기도 해서 &amp;를 푼 뒤에 바꾼다.
     .replace(/&amp;/g, '&')
+    .replace(/&(middot|nbsp|hellip|lsquo|rsquo|ldquo|rdquo|bull|ndash|mdash|lt|gt|quot);/g, (_, n) => ({ middot: '·', nbsp: ' ', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', bull: '•', ndash: '–', mdash: '—', lt: '<', gt: '>', quot: '"' })[n])
     .trim();
 }
 
