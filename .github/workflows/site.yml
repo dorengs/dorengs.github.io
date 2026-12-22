@@ -37,6 +37,14 @@ jobs:
       - name: 블로그 새 글·유튜브 새 영상 받기
         run: node scripts/feed.mjs
 
+      # 회사 소식 게시판: posts/*.md 를 화면으로 만든다. 실패해도 홈페이지 게시는 멈추지 않습니다.
+      # 지금은 시안이라 시험 주소(/notice-proto/)로 만든다. 정식으로 열 때 NOTICE_BASE 줄을 지우면 /notice/ 가 된다.
+      - name: 회사 소식 게시판 만들기
+        run: node scripts/notice.mjs
+        continue-on-error: true
+        env:
+          NOTICE_BASE: notice-proto
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
