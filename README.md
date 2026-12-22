@@ -22,8 +22,8 @@ https://yonseirealty.co.kr
 | `site/feed.json` | 블로그 새 글·유튜브 영상·쇼츠 목록. 게시할 때마다 자동으로 새로 만들어집니다(직접 고치지 않습니다). |
 | `site/press.json` | 기관별 보도자료 목록. 역시 게시할 때마다 자동으로 새로 만들어집니다. |
 | `site/press-relay.json` | 서버에서 열리지 않는 기관(국토교통부·강남구)의 목록을 대신 적어 두는 파일 |
-| `posts/` | 회사 소식 게시판의 글(글 하나에 `.md` 파일 하나). 그림은 `posts/img/`. 쓰는 법은 `scripts/notice.mjs` 맨 위에 적혀 있습니다. |
-| `scripts/notice.mjs` | `posts/`의 글을 게시판 화면으로 만듭니다. 게시할 때마다 자동으로 돌고, 지금은 시안이라 시험 주소 `/notice-proto/`로 만들어집니다. |
+| `posts/` | 새소식 게시판의 글(글 하나에 `.md` 파일 하나). 그림은 `posts/img/`. 쓰는 법은 `scripts/notice.mjs` 맨 위에 적혀 있습니다. |
+| `scripts/notice.mjs` | `posts/`의 글을 새소식 화면(`site/notice/`)으로 만듭니다. 게시할 때마다 자동으로 돕니다. 최근 7일 안에 글이 있으면 모든 화면의 메뉴 '새소식'에 NEW가 붙습니다. |
 | `scripts/feed.mjs` | 네이버 블로그·유튜브 채널·기관 보도자료의 새 글 목록(RSS)을 받아 `feed.json`과 `press.json`을 만듭니다. |
 | `.github/workflows/site.yml` | 파일을 고쳐 올릴 때, 그리고 하루 여섯 번(한국 시간 7:17, 10:17, 13:17, 16:17, 19:17, 22:17) 자동으로 게시합니다. |
 

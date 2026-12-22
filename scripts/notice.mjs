@@ -1,5 +1,7 @@
-// 회사 소식 게시판 만들기.
-//   posts/*.md  →  site/notice/index.html(목록) · site/notice/<글 주소>/index.html(글) · site/notice/latest.json(첫 화면용 최근 글)
+// 새소식 게시판 만들기.
+//   posts/*.md  →  site/notice/index.html(목록) · site/notice/<글 주소>/index.html(글)
+//                 site/notice/new.js(최근 7일 안에 글이 있으면 모든 화면의 메뉴 '새소식'에 NEW를 붙인다)
+//                 site/sitemap.xml 에 게시판 주소를 넣는다
 //   글 속 그림은 posts/img/ 에 두면 site/notice/img/ 로 복사된다.
 // 머리말·메뉴·바닥글은 회사소개 화면(site/about/index.html)에서 그대로 가져와, 메뉴가 바뀌어도 따로 고칠 일이 없다.
 // 글 하나가 잘못돼도 나머지는 만들고, 어떤 경우에도 오류로 끝나지 않는다(홈페이지 게시를 멈추지 않으려고).
@@ -28,7 +30,8 @@ const SRC = path.join(ROOT, 'posts');
 const OUT = path.join(ROOT, 'site', BASE);
 const SHELL = path.join(ROOT, 'site/about/index.html');
 const ORIGIN = 'https://yonseirealty.co.kr';
-const NAME = '회사 소식';
+const NAME = '새소식';
+const FRESH_DAYS = 7;          // 이 날수 안에 올라온 글에는 NEW 를 붙인다(목록과 메뉴 모두)
 const TYPES = { '업데이트': 't-up', '공지': 't-no', '글': 't-wr' };
 const KEYS = { '제목': 'title', '날짜': 'date', '분류': 'type', '요약': 'summary', '바로가기': 'link', '그림': 'thumb', '숨김': 'hidden',
   title: 'title', date: 'date', type: 'type', summary: 'summary', link: 'link', thumb: 'thumb', hidden: 'hidden' };
@@ -154,7 +157,7 @@ function shell() {
   if (a < 20 || b < 0) throw new Error('회사소개 화면에서 머리말·바닥글을 찾지 못했습니다');
   let top = h.slice(0, a), bottom = h.slice(b);
   top = top.replace(/ aria-current="page"/g, '');
-  /* 메뉴에 '회사 소식'을 넣는다(이미 있으면 그대로) */
+  /* 메뉴에 게시판 이름이 없으면 넣는다(정식 화면들에는 이미 들어 있다) */
   if (!top.includes(`href="/${BASE}/"`)) top = top.replace(/(<a href="\/data\/">[^<]*<\/a>)/, `$1\n      <a href="/${BASE}/">${NAME}</a>`);
   top = top.replace(`<a href="/${BASE}/">`, `<a href="/${BASE}/" aria-current="page">`);
   return (o) => {
@@ -181,7 +184,7 @@ function meta(p, fresh) {
 function build() {
   const posts = read(), page = shell();
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const isNew = p => (Date.parse(today) - Date.parse(p.date)) / 864e5 <= 7;
+  const isNew = p => (Date.parse(today) - Date.parse(p.date)) / 864e5 <= FRESH_DAYS;
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   if (fs.existsSync(path.join(SRC, 'img'))) fs.cpSync(path.join(SRC, 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -256,9 +259,32 @@ ${p.html}${p.link ? `\n    <p class="nt-cta"><a class="btn btn-dark" href="${p.l
       image: p.thumb ? imgUrl(p.thumb) : '', main, head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` }));
   });
 
-  /* 첫 화면에서 읽을 최근 글 */
-  fs.writeFileSync(path.join(OUT, 'latest.json'), JSON.stringify({ made: today,
-    posts: posts.slice(0, 5).map(p => ({ title: p.title, date: p.date, type: p.type, url: `/${BASE}/${p.slug}/`, summary: p.summary })) }));
+  /* 메뉴의 NEW: 가장 최근 글 날짜를 적어 두고, 화면을 여는 때를 기준으로 며칠 지났는지 본다 */
+  fs.writeFileSync(path.join(OUT, 'new.js'), `/* 새소식에 최근 ${FRESH_DAYS}일 안에 올라온 글이 있으면 메뉴에 NEW를 붙인다. 게시할 때 자동으로 만들어지는 파일입니다(scripts/notice.mjs). */
+(function () {
+  var last = ${posts.length ? `Date.parse('${posts[0].date}T00:00:00+09:00')` : 0};
+  if (!(Date.now() - last < ${FRESH_DAYS + 1} * 864e5)) return;
+  function mark() {
+    document.querySelectorAll('.top nav a[href="/${BASE}/"]').forEach(function (a) {
+      if (a.querySelector('.nav-new')) return;
+      var b = document.createElement('span'); b.className = 'nav-new'; b.textContent = 'NEW';
+      b.style.cssText = 'display:inline-block;margin-left:5px;background:#c8302b;color:#fff;font-size:10px;font-weight:700;line-height:1.5;letter-spacing:.03em;border-radius:4px;padding:0 5px;vertical-align:2px';
+      a.appendChild(b);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+})();
+`);
+
+  /* 검색엔진에 알려 주는 목록(sitemap.xml)에 게시판 주소를 넣는다. 시안일 때는 넣지 않는다. */
+  if (!PROTO) {
+    const sm = path.join(ROOT, 'site/sitemap.xml');
+    if (fs.existsSync(sm)) {
+      const urls = [`/${BASE}/`].concat(posts.map(p => `/${BASE}/${p.slug}/`)).map(u => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n');
+      const x = fs.readFileSync(sm, 'utf8').split('\n').filter(l => !l.includes(`${ORIGIN}/${BASE}/`)).join('\n');
+      if (x.includes('</urlset>')) fs.writeFileSync(sm, x.replace('</urlset>', urls + '\n</urlset>'));
+    }
+  }
   console.log(`${NAME}: 글 ${posts.length}개 → site/${BASE}/`);
 }
 
