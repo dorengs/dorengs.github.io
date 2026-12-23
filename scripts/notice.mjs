@@ -1,6 +1,7 @@
 // 새소식 게시판 만들기.
 //   posts/*.md  →  site/notice/index.html(목록) · site/notice/<글 주소>/index.html(글)
-//                 site/notice/new.js(최근 7일 안에 글이 있으면 모든 화면의 메뉴 '새소식'에 NEW를 붙인다)
+//                 site/notice/new.js(최근 7일 안에 글이 있으면 모든 화면의 메뉴 '새소식'에 NEW를 붙인다.
+//                                    글의 '바로가기'가 무료 도구이면 첫 화면의 그 도구 단추에도 같은 기간 NEW를 붙인다)
 //                 site/sitemap.xml 에 게시판 주소를 넣는다
 //   글 속 그림은 posts/img/ 에 두면 site/notice/img/ 로 복사된다.
 // 머리말·메뉴·바닥글은 회사소개 화면(site/about/index.html)에서 그대로 가져와, 메뉴가 바뀌어도 따로 고칠 일이 없다.
@@ -32,6 +33,7 @@ const SHELL = path.join(ROOT, 'site/about/index.html');
 const ORIGIN = 'https://yonseirealty.co.kr';
 const NAME = '새소식';
 const FRESH_DAYS = 7;          // 이 날수 안에 올라온 글에는 NEW 를 붙인다(목록과 메뉴 모두)
+const TOOL_NEW_FROM = '2026-12-23';   // 도구 단추의 NEW 는 게시판을 연 이 날부터 올라온 글만 센다(그전 글은 메뉴·목록에만)
 const TYPES = { '업데이트': 't-up', '공지': 't-no', '글': 't-wr' };
 const KEYS = { '제목': 'title', '날짜': 'date', '분류': 'type', '요약': 'summary', '바로가기': 'link', '그림': 'thumb', '숨김': 'hidden',
   title: 'title', date: 'date', type: 'type', summary: 'summary', link: 'link', thumb: 'thumb', hidden: 'hidden' };
@@ -259,12 +261,29 @@ ${p.html}${p.link ? `\n    <p class="nt-cta"><a class="btn btn-dark" href="${p.l
       image: p.thumb ? imgUrl(p.thumb) : '', main, head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` }));
   });
 
-  /* 메뉴의 NEW: 가장 최근 글 날짜를 적어 두고, 화면을 여는 때를 기준으로 며칠 지났는지 본다 */
-  fs.writeFileSync(path.join(OUT, 'new.js'), `/* 새소식에 최근 ${FRESH_DAYS}일 안에 올라온 글이 있으면 메뉴에 NEW를 붙인다. 게시할 때 자동으로 만들어지는 파일입니다(scripts/notice.mjs). */
+  /* 메뉴의 NEW: 가장 최근 글 날짜를 적어 두고, 화면을 여는 때를 기준으로 며칠 지났는지 본다.
+     도구 단추의 NEW: 글의 '바로가기'가 가리키는 주소마다 가장 최근 글 날짜를 적어 두고, 첫 화면 무료 도구 단추(a.tool) 가운데 주소가 같은 것에 붙인다. */
+  const tools = {};
+  posts.forEach(p => { if (p.link && /^\//.test(p.link.u) && p.date >= TOOL_NEW_FROM && !(tools[p.link.u] > p.date)) tools[p.link.u] = p.date; });
+  fs.writeFileSync(path.join(OUT, 'new.js'), `/* 새소식에 최근 ${FRESH_DAYS}일 안에 올라온 글이 있으면 메뉴에 NEW를 붙이고, 그 글이 알리는 무료 도구의 단추에도 NEW를 붙인다. 게시할 때 자동으로 만들어지는 파일입니다(scripts/notice.mjs). */
 (function () {
+  var FRESH = ${FRESH_DAYS + 1} * 864e5;
   var last = ${posts.length ? `Date.parse('${posts[0].date}T00:00:00+09:00')` : 0};
-  if (!(Date.now() - last < ${FRESH_DAYS + 1} * 864e5)) return;
+  var tools = ${JSON.stringify(tools)};          // 도구 주소: 그 도구를 알린 가장 최근 글 날짜
+  if (!(Date.now() - last < FRESH)) return;
   function mark() {
+    var styled = false;
+    document.querySelectorAll('a.tool[href]').forEach(function (a) {
+      var d = tools[a.getAttribute('href')];
+      if (!d || !(Date.now() - Date.parse(d + 'T00:00:00+09:00') < FRESH) || a.querySelector('.tool-new')) return;
+      if (!styled) {          // 넓은 화면은 이름 옆에, 휴대폰(두 칸 배치)은 이름이 줄 바꿈되지 않게 단추 오른쪽 위 모서리에 건다
+        styled = true; var st = document.createElement('style');
+        st.textContent = '.tool{position:relative}.tool .tool-new{display:inline-block;margin:0 0 0 6px;background:#c8302b;color:#fff;font-size:10px;font-weight:700;line-height:1.5;letter-spacing:.03em;border-radius:4px;padding:0 5px;vertical-align:2px}@media (max-width:860px){.tool .tool-new{position:absolute;top:-7px;right:10px;margin:0;box-shadow:0 1px 3px rgba(0,0,0,.18)}}';
+        document.head.appendChild(st);
+      }
+      var b = document.createElement('span'); b.className = 'tool-new'; b.textContent = 'NEW';
+      (a.querySelector('b') || a).appendChild(b);
+    });
     document.querySelectorAll('.top nav a[href="/${BASE}/"]').forEach(function (a) {
       if (a.querySelector('.nav-new')) return;
       var b = document.createElement('span'); b.className = 'nav-new'; b.textContent = 'NEW';
