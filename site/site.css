@@ -448,3 +448,13 @@ html.pop-open{overflow:hidden}
   .dock-buy,.dock-sell{flex:1 1 0;background:var(--gold);color:var(--brown-d)}
   .dock-sell{background:var(--cream);color:var(--brown-d)}
 }
+
+/* 메뉴의 실거래 전광판: 휴대폰은 네 칸 두 줄 메뉴라 넣지 않는다(첫 화면 무료 도구에 있음) */
+@media (max-width:860px){.top nav .nav-b{display:none}}
+/* 메뉴가 9개로 늘어 간격을 줄이고, 화면 폭 1180px 아래에서는 메뉴를 아랫줄로 내린다 */
+@media (min-width:861px){.top nav{gap:15px}}
+@media (min-width:861px) and (max-width:1180px){
+  .top{position:static}
+  .top .wrap{padding-top:10px}
+  .top nav{order:3;flex:1 0 100%;justify-content:center;gap:22px;padding:0 0 12px}
+}
